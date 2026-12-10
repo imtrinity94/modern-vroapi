@@ -8,7 +8,7 @@ import GlobalSearch from './GlobalSearch';
 import BackToTopButton from './BackToTopButton';
 
 // Shown in the top bar and the footer. Update it with every release (see RELEASE.md).
-const SITE_VERSION = '1.5.1';
+const SITE_VERSION = '1.5.2';
 
 const Layout: React.FC = () => {
     const { theme, toggleTheme } = useTheme();
@@ -51,13 +51,13 @@ const Layout: React.FC = () => {
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-300">
             <header className={`sticky top-0 z-50 w-full backdrop-blur-md border-b border-slate-800 bg-slate-950/95 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-                <div className="container mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4 lg:gap-8">
-                    <Link to="/" className="flex items-center gap-2 md:gap-3 shrink-0">
+                <div className="container mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-2 sm:gap-4 xl:gap-8">
+                    <Link to="/" className="flex items-center gap-2 md:gap-3 min-w-0 sm:shrink-0">
                         <div className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center shrink-0">
                             <img src={`${import.meta.env.BASE_URL}logo.png`} alt="VCF Orchestrator Plugin" className="w-full h-full object-contain" />
                         </div>
-                        <div className="flex items-center gap-3">
-                            <span className="text-xl lg:text-2xl font-extrabold text-white leading-tight transition-opacity hover:opacity-90 tracking-tight">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <span className="text-base sm:text-xl xl:text-2xl font-extrabold text-white leading-tight transition-opacity hover:opacity-90 tracking-tight truncate">
                                 modernvroapi.in
                             </span>
                             <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
@@ -66,7 +66,7 @@ const Layout: React.FC = () => {
                         </div>
                     </Link>
 
-                    <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300 whitespace-nowrap">
                         <Link
                             to="/mcp"
                             className="hover:text-white transition-colors flex items-center gap-1"
@@ -91,7 +91,7 @@ const Layout: React.FC = () => {
                         </a>
                     </nav>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 md:gap-4 shrink-0">
                         <div className="hidden sm:block">
                             <GlobalSearch />
                         </div>
@@ -99,7 +99,7 @@ const Layout: React.FC = () => {
                         <div className="flex items-center gap-2">
                             <Link
                                 to="/mcp"
-                                className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+                                className="xl:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
                                 title="MCP server for AI assistants"
                             >
                                 <Bot size={20} />
@@ -108,7 +108,7 @@ const Layout: React.FC = () => {
                                 href="https://modernvroapi.slack.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-2 rounded-lg text-slate-400 hover:text-[#ECB22E] hover:bg-slate-800 transition-all"
+                                className="hidden md:block p-2 rounded-lg text-slate-400 hover:text-[#ECB22E] hover:bg-slate-800 transition-all"
                                 title="Join our Slack"
                             >
                                 <Slack size={20} />
@@ -117,19 +117,19 @@ const Layout: React.FC = () => {
                                 href="https://github.com/imtrinity94/modern-vroapi/stargazers"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-all text-sm font-semibold shadow-sm group"
+                                className="flex items-center gap-2 px-2 sm:px-3 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-all text-sm font-semibold shadow-sm group"
                             >
                                 <Star size={16} fill="currentColor" className="text-amber-500 group-hover:scale-110 transition-transform" />
-                                <span className="hidden lg:inline">Star</span>
+                                <span className="hidden 2xl:inline">Star</span>
                                 {starCount !== null && (
-                                    <span className="ml-1 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">
+                                    <span className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">
                                         {starCount}
                                     </span>
                                 )}
                             </a>
                         </div>
 
-                        <div className="w-px h-6 bg-slate-800 mx-1" />
+                        <div className="hidden md:block w-px h-6 bg-slate-800 mx-1" />
 
                         <ThemeToggle theme={theme} toggle={toggleTheme} />
                     </div>
@@ -147,7 +147,7 @@ const Layout: React.FC = () => {
                     <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
                         API Documentation for VCF Operations Orchestrator™ Plugins
                     </p>
-                    <div className="flex justify-center items-center gap-6">
+                    <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
                         <a
                             href="https://modernvroapi.slack.com/"
                             target="_blank"
@@ -157,7 +157,7 @@ const Layout: React.FC = () => {
                             <Slack size={18} />
                             <span>Slack Community</span>
                         </a>
-                        <div className="w-px h-4 bg-slate-200 dark:bg-slate-800" />
+                        <div className="hidden sm:block w-px h-4 bg-slate-200 dark:bg-slate-800" />
                         <a
                             href="https://github.com/imtrinity94/modern-vroapi"
                             target="_blank"
@@ -167,7 +167,7 @@ const Layout: React.FC = () => {
                             <Github size={18} />
                             <span>GitHub Repository</span>
                         </a>
-                        <div className="w-px h-4 bg-slate-200 dark:bg-slate-800" />
+                        <div className="hidden sm:block w-px h-4 bg-slate-200 dark:bg-slate-800" />
                         <a
                             href="https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/configuration-of-vmware-cloud-foundation-operations-orchestrator.html"
                             target="_blank"

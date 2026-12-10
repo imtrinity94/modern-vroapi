@@ -1,5 +1,14 @@
 # modernvroapi.in - Release Notes
 
+## [v1.5.2] - 2026-12-10 - Header and footer fit on every screen width
+
+### 🐛 Bug Fixes
+- **No more sideways scrolling**: the header ran past the screen edge on phones (up to 480 px), at 640-700 px and at 1024-1100 px, and the footer links did so on phones.
+- **Phones**: smaller title, tighter spacing, and the star count is hidden below 640 px. The Slack icon and divider are hidden below 768 px (Slack stays in the footer). The title shortens with an ellipsis only on very narrow screens (about 320 px).
+- **1024-1279 px**: the text links (MCP for AI, Legacy vroapi, Official Docs) now appear from 1280 px; below that the MCP icon is shown instead. They no longer wrap onto two lines, the "Star" label appears from 1536 px, and the search box is a little narrower between 1280 and 1535 px.
+- **Footer links** wrap onto a second line on narrow screens.
+- **Long class names** (some are over 140 characters) now wrap in the breadcrumb and the page title instead of pushing the page wider.
+
 ## [v1.5.1] - 2026-12-10 - Last updated line in the footer
 
 ### 🔧 Improvements

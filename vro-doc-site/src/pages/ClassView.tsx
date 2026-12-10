@@ -326,14 +326,14 @@ const ClassView: React.FC = () => {
                 schema={JSON.stringify(structuredData)}
             />
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <nav className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <nav className="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400 min-w-0">
                     <Link to="/" className="hover:text-indigo-500 dark:hover:text-indigo-400">Reference</Link>
                     <ChevronRight size={14} />
                     <Link to={`/plugin/${pluginName}${versionId ? `/v/${versionId}` : ''}`} className="hover:text-indigo-500 dark:hover:text-indigo-400">
                         {pluginEntry?.name || pluginName}
                     </Link>
                     <ChevronRight size={14} />
-                    <span className="text-slate-900 dark:text-white font-mono font-bold bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded">{className}</span>
+                    <span className="text-slate-900 dark:text-white font-mono font-bold bg-slate-200 dark:bg-slate-800 px-2 py-0.5 rounded break-all">{className}</span>
                 </nav>
 
                 <a
@@ -349,7 +349,7 @@ const ClassView: React.FC = () => {
 
             <header className="space-y-6">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="flex items-start gap-5">
+                    <div className="flex items-start gap-5 min-w-0">
                         <div className={`p-4 rounded-2xl bg-${color}-50 dark:bg-${color}-500/10 text-${color}-600 dark:text-${color}-400 border border-${color}-100 dark:border-${color}-500/20 shadow-sm transition-transform hover:scale-105 w-20 h-20 flex items-center justify-center overflow-hidden`}>
                             {pluginMeta.image ? (
                                 <img src={pluginMeta.image} alt={pluginName} className="w-full h-full object-contain" />
@@ -357,7 +357,7 @@ const ClassView: React.FC = () => {
                                 PluginIcon && <PluginIcon size={48} />
                             )}
                         </div>
-                        <div className="space-y-3">
+                        <div className="space-y-3 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-${color}-50 dark:bg-${color}-500/10 text-${color}-700 dark:text-${color}-400 text-xs font-bold uppercase tracking-wider border border-${color}-100 dark:border-${color}-500/20`}>
                                     <Box size={14} /> Class Definition
@@ -366,7 +366,7 @@ const ClassView: React.FC = () => {
                                     {pluginEntry?.name || pluginName}
                                 </div>
                             </div>
-                            <h1 className="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 dark:text-white leading-tight">
+                            <h1 className="text-2xl md:text-3xl font-mono font-extrabold text-slate-900 dark:text-white leading-tight break-all">
                                 {classData.name}
                             </h1>
                         </div>
