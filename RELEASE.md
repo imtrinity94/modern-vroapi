@@ -1,5 +1,19 @@
 # modernvroapi.in - Release Notes
 
+## [v1.5.0] - 2026-12-10 - Dense view and sortable columns on class pages
+
+### ✨ New Features
+- **Dense view**: a third, tighter view for methods (next to Detailed and Compact) and a new Compact / Dense switch for attributes. Dense shows one line per entry with smaller text; long descriptions and parameter lists are cut with an ellipsis and shown in full on hover.
+- **Sort by any column**: click a column heading in the attribute and method tables to sort ascending, click again for descending, and a third time for the original order. Empty values go last.
+- **Sort in Detailed view**: a small Sort menu appears next to the view switch when methods are shown as cards.
+- **View choice is remembered** per browser for attributes and methods.
+
+### 🔧 Improvements
+- Rows now have unique keys, so classes with overloaded method names render and sort correctly.
+
+### ⚠️ Notes
+- v1.4.0 (problem reports) is on the `agent-reports` branch and not merged yet.
+
 ## [v1.3.0] - 2026-11-20 - Real URLs and pre-built pages for search engines
 
 ### ✨ New Features

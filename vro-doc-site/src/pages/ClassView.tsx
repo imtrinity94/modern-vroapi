@@ -5,7 +5,7 @@ import pluginIndex from '../data/index.json';
 import searchIndex from '../data/search-index.json';
 import xrefData from '../data/xref.json';
 import { getPluginMeta } from '../data/plugin-meta';
-import { ChevronRight, Box, FunctionSquare, Info, Edit3, List, LayoutGrid, Copy, Check, AlertCircle, Link as LinkIcon, ArrowLeftCircle } from 'lucide-react';
+import { ChevronRight, Box, FunctionSquare, Info, Edit3, List, LayoutGrid, AlignJustify, ArrowUp, ArrowDown, ArrowUpDown, Copy, Check, AlertCircle, Link as LinkIcon, ArrowLeftCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import { SITE_URL, classDescription, classPath, classTitle } from '../lib/seoText';
 
@@ -96,6 +96,120 @@ const MethodLink = ({ signature }: { signature: string }) => {
     );
 };
 
+// ---- View density and sorting for the attribute and method lists ----
+
+type MethodView = 'detailed' | 'compact' | 'dense';
+type AttrView = 'compact' | 'dense';
+type SortDir = 'asc' | 'desc';
+interface SortState { key: string; dir: SortDir }
+
+const METHOD_VIEW_KEY = 'classView.methods';
+const ATTR_VIEW_KEY = 'classView.attributes';
+
+// The chosen view is remembered per browser; storage can be unavailable, so never let it throw.
+function readPref<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
+    try {
+        const value = window.localStorage.getItem(key);
+        return allowed.includes(value as T) ? (value as T) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writePref(key: string, value: string): void {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch {
+        /* ignore */
+    }
+}
+
+// Click a column: ascending, then descending, then back to the original order.
+function nextSort(current: SortState | null, key: string): SortState | null {
+    if (!current || current.key !== key) return { key, dir: 'asc' };
+    if (current.dir === 'asc') return { key, dir: 'desc' };
+    return null;
+}
+
+function sortRows<T extends Record<string, unknown>>(rows: T[], sort: SortState | null): T[] {
+    if (!sort) return rows;
+    const factor = sort.dir === 'asc' ? 1 : -1;
+    const text = (v: unknown) => (v === undefined || v === null || v === '-' ? '' : String(v));
+    return rows
+        .map((row, index) => ({ row, index }))
+        .sort((a, b) => {
+            const av = a.row[sort.key];
+            const bv = b.row[sort.key];
+            let cmp: number;
+            if (typeof av === 'boolean' || typeof bv === 'boolean') {
+                cmp = Number(Boolean(av)) - Number(Boolean(bv));
+            } else {
+                const as = text(av);
+                const bs = text(bv);
+                // Empty values go last in both directions
+                if (!as && bs) return 1;
+                if (as && !bs) return -1;
+                cmp = as.localeCompare(bs, undefined, { sensitivity: 'base', numeric: true });
+            }
+            return cmp !== 0 ? cmp * factor : a.index - b.index;
+        })
+        .map(entry => entry.row);
+}
+
+const SortableTh = ({ label, sortKey, sort, onSort, dense, className = '' }: {
+    label: string;
+    sortKey: string;
+    sort: SortState | null;
+    onSort: (key: string) => void;
+    dense: boolean;
+    className?: string;
+}) => {
+    const active = sort?.key === sortKey;
+    const centered = className.includes('text-center');
+    return (
+        <th
+            aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+            className={`${dense ? 'px-3 py-2' : 'p-4'} border-b border-slate-200 dark:border-slate-800 ${className}`}
+        >
+            <button
+                type="button"
+                onClick={() => onSort(sortKey)}
+                title={`Sort by ${label.toLowerCase()}`}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap uppercase tracking-widest font-black hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors ${centered ? 'justify-center' : ''} ${active ? 'text-indigo-600 dark:text-indigo-400' : ''}`}
+            >
+                {label}
+                {active
+                    ? (sort!.dir === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />)
+                    : <ArrowUpDown size={12} className="opacity-40" />}
+            </button>
+        </th>
+    );
+};
+
+const ViewToggle = ({ label, value, onChange, options }: {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    options: { value: string; label: string; icon: React.ReactNode }[];
+}) => (
+    <div role="group" aria-label={label} className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+        {options.map(option => (
+            <button
+                key={option.value}
+                type="button"
+                aria-pressed={value === option.value}
+                onClick={() => onChange(option.value)}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${value === option.value
+                    ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+                    }`}
+            >
+                {option.icon} {option.label}
+            </button>
+        ))}
+    </div>
+);
+
 const ClassView: React.FC = () => {
     const { pluginName, className, versionId } = useParams<{ pluginName: string; className: string; versionId?: string }>();
     const pluginEntry = useMemo(() =>
@@ -109,7 +223,10 @@ const ClassView: React.FC = () => {
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [viewMode, setViewMode] = useState<'detailed' | 'compact'>('compact');
+    const [viewMode, setViewMode] = useState<MethodView>(() => readPref(METHOD_VIEW_KEY, ['detailed', 'compact', 'dense'] as const, 'compact'));
+    const [attrView, setAttrView] = useState<AttrView>(() => readPref(ATTR_VIEW_KEY, ['compact', 'dense'] as const, 'compact'));
+    const [methodSort, setMethodSort] = useState<SortState | null>(null);
+    const [attrSort, setAttrSort] = useState<SortState | null>(null);
     const [copiedMethod, setCopiedMethod] = useState<string | null>(null);
     const [copiedAttribute, setCopiedAttribute] = useState<string | null>(null);
 
@@ -172,6 +289,11 @@ const ClassView: React.FC = () => {
 
     // SEO Helper Data
     const methodNames = classData.methods.map(m => m.name);
+
+    const attrDense = attrView === 'dense';
+    const methodDense = viewMode === 'dense';
+    const sortedAttributes = sortRows(classData.attributes, attrSort);
+    const sortedMethods = sortRows(classData.methods, methodSort);
     const seoPluginName = pluginEntry?.name || pluginName || '';
     const seoPath = classPath(pluginName || '', classData.name);
     const seoDescription = classDescription(classData.name, seoPluginName, classData.description, methodNames, classData.attributes.map(a => a.name));
@@ -260,29 +382,42 @@ const ClassView: React.FC = () => {
 
             {/* Attributes Section */}
             <section className="space-y-6">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-                    <Info className="text-purple-500" /> Attributes
-                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                        <Info className="text-purple-500" /> Attributes
+                    </h2>
+                    {classData.attributes.length > 0 && (
+                        <ViewToggle
+                            label="Attributes view"
+                            value={attrView}
+                            onChange={(v) => { setAttrView(v as AttrView); writePref(ATTR_VIEW_KEY, v); }}
+                            options={[
+                                { value: 'compact', label: 'Compact', icon: <List size={14} /> },
+                                { value: 'dense', label: 'Dense', icon: <AlignJustify size={14} /> },
+                            ]}
+                        />
+                    )}
+                </div>
                 {classData.attributes.length > 0 ? (
                     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
                         <table className="w-full text-left border-collapse min-w-[800px]">
                             <thead>
                                 <tr className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest font-black">
-                                    <th className="p-4 border-b border-slate-200 dark:border-slate-800">Identifier</th>
-                                    <th className="p-4 border-b border-slate-200 dark:border-slate-800">Type Interface</th>
-                                    <th className="p-4 border-b border-slate-200 dark:border-slate-800">Description</th>
-                                    <th className="p-4 border-b border-slate-200 dark:border-slate-800 w-32 text-center">Read Only</th>
+                                    <SortableTh label="Identifier" sortKey="name" sort={attrSort} onSort={(k) => setAttrSort(nextSort(attrSort, k))} dense={attrDense} />
+                                    <SortableTh label="Type Interface" sortKey="type" sort={attrSort} onSort={(k) => setAttrSort(nextSort(attrSort, k))} dense={attrDense} />
+                                    <SortableTh label="Description" sortKey="description" sort={attrSort} onSort={(k) => setAttrSort(nextSort(attrSort, k))} dense={attrDense} />
+                                    <SortableTh label="Read Only" sortKey="isReadonly" sort={attrSort} onSort={(k) => setAttrSort(nextSort(attrSort, k))} dense={attrDense} className="w-32 text-center" />
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                {classData.attributes.map((attr) => (
-                                    <tr key={attr.name} className="hover:bg-slate-50 dark:hover:bg-indigo-500/[0.02] transition-colors group">
-                                        <td className="p-4 font-mono font-bold text-indigo-600 dark:text-indigo-300 text-base">
+                                {sortedAttributes.map((attr, i) => (
+                                    <tr key={`${attr.name}-${i}`} className="hover:bg-slate-50 dark:hover:bg-indigo-500/[0.02] transition-colors group">
+                                        <td className={`${attrDense ? 'px-3 py-1.5 text-[13px]' : 'p-4 text-base'} font-mono font-bold text-indigo-600 dark:text-indigo-300`}>
                                             <div className="flex items-center gap-2">
                                                 {attr.name}
                                                 <button
                                                     onClick={() => handleCopyAttribute(attr.name)}
-                                                    className={`p-1 rounded-md transition-all ${copiedAttribute === attr.name
+                                                    className={`${attrDense ? 'p-0.5' : 'p-1'} rounded-md transition-all ${copiedAttribute === attr.name
                                                         ? 'bg-emerald-500 text-white'
                                                         : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-indigo-500 border border-slate-200 dark:border-slate-700 opacity-0 group-hover:opacity-100'
                                                         }`}
@@ -292,15 +427,21 @@ const ClassView: React.FC = () => {
                                                 </button>
                                             </div>
                                         </td>
-                                        <td className="p-4 font-mono text-emerald-600 dark:text-emerald-400 text-base whitespace-nowrap">
+                                        <td className={`${attrDense ? 'px-3 py-1.5 text-[13px]' : 'p-4 text-base'} font-mono text-emerald-600 dark:text-emerald-400 whitespace-nowrap`}>
                                             <TypeReference type={attr.type} />
                                         </td>
-                                        <td className="p-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{attr.description}</td>
-                                        <td className="p-4 text-center align-middle">
+                                        {attrDense ? (
+                                            <td className="px-3 py-1.5 text-slate-600 dark:text-slate-400 text-xs w-full max-w-0">
+                                                <div className="truncate" title={attr.description}>{attr.description}</div>
+                                            </td>
+                                        ) : (
+                                            <td className="p-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{attr.description}</td>
+                                        )}
+                                        <td className={`${attrDense ? 'px-3 py-1.5' : 'p-4'} text-center align-middle`}>
                                             {attr.isReadonly ? (
-                                                <span className="text-xs font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 px-2 py-1 rounded">Yes</span>
+                                                <span className={`text-xs font-bold text-red-600 dark:text-red-400 ${attrDense ? '' : 'bg-red-50 dark:bg-red-500/10 px-2 py-1 rounded'}`}>Yes</span>
                                             ) : (
-                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 rounded">No</span>
+                                                <span className={`text-xs font-bold text-emerald-600 dark:text-emerald-400 ${attrDense ? '' : 'bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 rounded'}`}>No</span>
                                             )}
                                         </td>
                                     </tr>
@@ -316,37 +457,52 @@ const ClassView: React.FC = () => {
 
             {/* Methods Section */}
             <section className="space-y-6">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
                         <FunctionSquare className="text-indigo-500" /> Member Methods
                     </h2>
-                    <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <button
-                            onClick={() => setViewMode('detailed')}
-                            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${viewMode === 'detailed'
-                                ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
-                                }`}
-                        >
-                            <LayoutGrid size={14} /> Detailed
-                        </button>
-                        <button
-                            onClick={() => setViewMode('compact')}
-                            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${viewMode === 'compact'
-                                ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
-                                }`}
-                        >
-                            <List size={14} /> Compact
-                        </button>
+                    <div className="flex flex-wrap items-center gap-3">
+                        {viewMode === 'detailed' && classData.methods.length > 1 && (
+                            <label className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                                Sort
+                                <select
+                                    value={methodSort ? `${methodSort.key}:${methodSort.dir}` : ''}
+                                    onChange={(e) => {
+                                        const [key, dir] = e.target.value.split(':');
+                                        setMethodSort(key ? { key, dir: dir as SortDir } : null);
+                                    }}
+                                    className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200"
+                                >
+                                    <option value="">Original order</option>
+                                    <option value="name:asc">Name A-Z</option>
+                                    <option value="name:desc">Name Z-A</option>
+                                    <option value="returnType:asc">Return type A-Z</option>
+                                    <option value="returnType:desc">Return type Z-A</option>
+                                    <option value="parameters:asc">Parameters A-Z</option>
+                                    <option value="parameters:desc">Parameters Z-A</option>
+                                    <option value="description:asc">Description A-Z</option>
+                                    <option value="description:desc">Description Z-A</option>
+                                </select>
+                            </label>
+                        )}
+                        <ViewToggle
+                            label="Methods view"
+                            value={viewMode}
+                            onChange={(v) => { setViewMode(v as MethodView); writePref(METHOD_VIEW_KEY, v); }}
+                            options={[
+                                { value: 'detailed', label: 'Detailed', icon: <LayoutGrid size={14} /> },
+                                { value: 'compact', label: 'Compact', icon: <List size={14} /> },
+                                { value: 'dense', label: 'Dense', icon: <AlignJustify size={14} /> },
+                            ]}
+                        />
                     </div>
                 </div>
 
                 {classData.methods.length > 0 ? (
                     viewMode === 'detailed' ? (
                         <div className="grid grid-cols-1 gap-4">
-                            {classData.methods.map((method) => (
-                                <div key={method.name} className="group flex flex-col md:flex-row bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-indigo-500/50 transition-all shadow-sm overflow-hidden">
+                            {sortedMethods.map((method, i) => (
+                                <div key={`${method.name}-${i}`} className="group flex flex-col md:flex-row bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-indigo-500/50 transition-all shadow-sm overflow-hidden">
                                     <div className="md:w-80 lg:w-96 shrink-0 p-5 bg-slate-50 dark:bg-slate-800/30 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 relative group">
                                         <div className="flex items-start justify-between gap-2">
                                             <h4 className="font-mono font-bold text-indigo-600 dark:text-indigo-400 text-lg break-all group-hover:text-indigo-500">{method.name}</h4>
@@ -388,21 +544,21 @@ const ClassView: React.FC = () => {
                             <table className="w-full text-left border-collapse min-w-[800px]">
                                 <thead>
                                     <tr className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-widest font-black">
-                                        <th className="p-4 border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">Method Name</th>
-                                        <th className="p-4 border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">Return Type</th>
-                                        <th className="p-4 border-b border-slate-200 dark:border-slate-800">Parameters</th>
-                                        <th className="p-4 border-b border-slate-200 dark:border-slate-800">Description</th>
+                                        <SortableTh label="Method Name" sortKey="name" sort={methodSort} onSort={(k) => setMethodSort(nextSort(methodSort, k))} dense={methodDense} className="whitespace-nowrap" />
+                                        <SortableTh label="Return Type" sortKey="returnType" sort={methodSort} onSort={(k) => setMethodSort(nextSort(methodSort, k))} dense={methodDense} className="whitespace-nowrap" />
+                                        <SortableTh label="Parameters" sortKey="parameters" sort={methodSort} onSort={(k) => setMethodSort(nextSort(methodSort, k))} dense={methodDense} />
+                                        <SortableTh label="Description" sortKey="description" sort={methodSort} onSort={(k) => setMethodSort(nextSort(methodSort, k))} dense={methodDense} />
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                                    {classData.methods.map((method) => (
-                                        <tr key={method.name} className="hover:bg-slate-50 dark:hover:bg-indigo-500/[0.02] transition-colors group">
-                                            <td className="p-4 align-top whitespace-nowrap">
-                                                <div className="flex items-center gap-3">
-                                                    <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400 text-base">{method.name}</span>
+                                    {sortedMethods.map((method, i) => (
+                                        <tr key={`${method.name}-${i}`} className="hover:bg-slate-50 dark:hover:bg-indigo-500/[0.02] transition-colors group">
+                                            <td className={`${methodDense ? 'px-3 py-1.5' : 'p-4'} align-top whitespace-nowrap`}>
+                                                <div className={`flex items-center ${methodDense ? 'gap-2' : 'gap-3'}`}>
+                                                    <span className={`font-mono font-bold text-indigo-600 dark:text-indigo-400 ${methodDense ? 'text-[13px]' : 'text-base'}`}>{method.name}</span>
                                                     <button
                                                         onClick={() => handleCopy(method)}
-                                                        className={`p-1 rounded-md transition-all ${copiedMethod === method.name
+                                                        className={`${methodDense ? 'p-0.5' : 'p-1'} rounded-md transition-all ${copiedMethod === method.name
                                                             ? 'bg-emerald-500 text-white'
                                                             : 'bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-indigo-500 border border-slate-200 dark:border-slate-700 opacity-0 group-hover:opacity-100'
                                                             }`}
@@ -412,19 +568,39 @@ const ClassView: React.FC = () => {
                                                     </button>
                                                 </div>
                                             </td>
-                                            <td className="p-4 align-top whitespace-nowrap">
-                                                <span className="font-mono text-sm text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 px-2 py-0.5 rounded inline-block">
-                                                    <TypeReference type={method.returnType} />
-                                                </span>
+                                            <td className={`${methodDense ? 'px-3 py-1.5' : 'p-4'} align-top whitespace-nowrap`}>
+                                                {methodDense ? (
+                                                    <span className="font-mono text-[13px] text-orange-600 dark:text-orange-400 inline-block">
+                                                        <TypeReference type={method.returnType} />
+                                                    </span>
+                                                ) : (
+                                                    <span className="font-mono text-sm text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 px-2 py-0.5 rounded inline-block">
+                                                        <TypeReference type={method.returnType} />
+                                                    </span>
+                                                )}
                                             </td>
-                                            <td className="p-4 align-top max-w-2xl">
-                                                <div className="font-mono text-sm text-emerald-600 dark:text-emerald-500 leading-normal break-words">
-                                                    {method.parameters || '-'}
-                                                </div>
-                                            </td>
-                                            <td className="p-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed align-top">
-                                                {method.description || 'No documentation.'}
-                                            </td>
+                                            {methodDense ? (
+                                                <td className="px-3 py-1.5 align-top">
+                                                    <div className="font-mono text-xs text-emerald-600 dark:text-emerald-500 truncate max-w-[12rem] xl:max-w-xs" title={method.parameters || ''}>
+                                                        {method.parameters || '-'}
+                                                    </div>
+                                                </td>
+                                            ) : (
+                                                <td className="p-4 align-top max-w-2xl">
+                                                    <div className="font-mono text-sm text-emerald-600 dark:text-emerald-500 leading-normal break-words">
+                                                        {method.parameters || '-'}
+                                                    </div>
+                                                </td>
+                                            )}
+                                            {methodDense ? (
+                                                <td className="px-3 py-1.5 text-slate-600 dark:text-slate-400 text-xs align-top w-full max-w-0">
+                                                    <div className="truncate" title={method.description || ''}>{method.description || 'No documentation.'}</div>
+                                                </td>
+                                            ) : (
+                                                <td className="p-4 text-slate-600 dark:text-slate-400 text-sm leading-relaxed align-top">
+                                                    {method.description || 'No documentation.'}
+                                                </td>
+                                            )}
                                         </tr>
                                     ))}
                                 </tbody>
