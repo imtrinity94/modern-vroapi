@@ -7,6 +7,9 @@ import { Slack, Star, Github, ExternalLink, BookOpen, Mail, Bot } from 'lucide-r
 import GlobalSearch from './GlobalSearch';
 import BackToTopButton from './BackToTopButton';
 
+// Shown in the top bar and the footer. Update it with every release (see RELEASE.md).
+const SITE_VERSION = '1.5.1';
+
 const Layout: React.FC = () => {
     const { theme, toggleTheme } = useTheme();
     const [starCount, setStarCount] = useState<number | null>(null);
@@ -58,7 +61,7 @@ const Layout: React.FC = () => {
                                 modernvroapi.in
                             </span>
                             <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                                1.5.0
+                                {SITE_VERSION}
                             </span>
                         </div>
                     </Link>
@@ -204,6 +207,9 @@ const Layout: React.FC = () => {
                             </a>
                         </div>
                     </div>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-8">
+                        Last updated {__BUILD_DATE__} · v{SITE_VERSION}
+                    </p>
                 </div>
             </footer>
             <BackToTopButton />

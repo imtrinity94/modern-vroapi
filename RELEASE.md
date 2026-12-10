@@ -1,5 +1,11 @@
 # modernvroapi.in - Release Notes
 
+## [v1.5.1] - 2026-12-10 - Last updated line in the footer
+
+### 🔧 Improvements
+- **Footer shows "Last updated"** with the date of the latest build and the site version.
+- **One version constant** (`SITE_VERSION` in `Layout.tsx`) now feeds both the top-bar badge and the footer.
+
 ## [v1.5.0] - 2026-12-10 - Dense view and sortable columns on class pages
 
 ### ✨ New Features
