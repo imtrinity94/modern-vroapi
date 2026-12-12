@@ -8,7 +8,7 @@ import GlobalSearch from './GlobalSearch';
 import BackToTopButton from './BackToTopButton';
 
 // Shown in the top bar and the footer. Update it with every release (see RELEASE.md).
-const SITE_VERSION = '1.5.2';
+const SITE_VERSION = '1.6.0';
 
 const Layout: React.FC = () => {
     const { theme, toggleTheme } = useTheme();

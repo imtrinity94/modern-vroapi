@@ -1,5 +1,11 @@
 # modernvroapi.in - Release Notes
 
+## [v1.6.0] - 2026-12-12 - Pure Storage and Enumeration plugins
+
+### ✨ New Features
+- **Pure Storage plugin 4.1.0**: 106 classes, 412 methods and 366 attributes, taken from the plugin's own `vso.xml` after installing it on VCF Operations Orchestrator 9.1.2. Certified by Broadcom for vRO 8.x; the `.vmoapp` is a free download from Pure (Everpure).
+- **Enumeration plugin 9.1.2** (in-built): the shared enum types `Enums:Backup`, `Enums:Disk`, `Enums:Environment`, `Enums:MSTimeZone` (75 time zones), `Enums:Performance`, `Enums:RAM` and `Enums:vCPU`, each shown as a class whose attributes are the allowed values.
+
 ## [v1.5.2] - 2026-12-10 - Header and footer fit on every screen width
 
 ### 🐛 Bug Fixes

@@ -43,6 +43,10 @@
     "classes": 7,
     "methods": 41
   },
+  "o11n-plugin-enums": {
+    "classes": 7,
+    "methods": 0
+  },
   "o11n-plugin-f5": {
     "classes": 1082,
     "methods": 18969
@@ -70,6 +74,10 @@
   "o11n-plugin-powershell": {
     "classes": 16,
     "methods": 40
+  },
+  "o11n-plugin-purestorage": {
+    "classes": 106,
+    "methods": 412
   },
   "o11n-plugin-redis": {
     "classes": 13,

@@ -1,0 +1,769 @@
+{
+  "name": "Enumeration",
+  "description": "API Reference for Enumeration",
+  "classes": [
+    {
+      "name": "EnumsBackup",
+      "description": "Enumeration type Enums:Backup. Kind of backups (for hot backup)",
+      "attributes": [
+        {
+          "name": "None",
+          "type": "String",
+          "description": "No backup at all",
+          "isReadonly": true
+        },
+        {
+          "name": "Config",
+          "type": "String",
+          "description": "Configuration file only",
+          "isReadonly": true
+        },
+        {
+          "name": "System",
+          "type": "String",
+          "description": "Configuration file and first disk",
+          "isReadonly": true
+        },
+        {
+          "name": "All",
+          "type": "String",
+          "description": "Configuration file and all disks",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsDisk",
+      "description": "Enumeration type Enums:Disk. Possible disk sizes",
+      "attributes": [
+        {
+          "name": "0",
+          "type": "String",
+          "description": "No disk",
+          "isReadonly": true
+        },
+        {
+          "name": "2",
+          "type": "String",
+          "description": "2 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "4",
+          "type": "String",
+          "description": "4 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "8",
+          "type": "String",
+          "description": "8 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "12",
+          "type": "String",
+          "description": "12 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "16",
+          "type": "String",
+          "description": "16 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "20",
+          "type": "String",
+          "description": "20 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "60",
+          "type": "String",
+          "description": "60 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "80",
+          "type": "String",
+          "description": "80 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "100",
+          "type": "String",
+          "description": "100 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "120",
+          "type": "String",
+          "description": "120 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "160",
+          "type": "String",
+          "description": "160 GB",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsEnvironment",
+      "description": "Enumeration type Enums:Environment. Type of deployment environment",
+      "attributes": [
+        {
+          "name": "Validation",
+          "type": "String",
+          "description": "Validation environments",
+          "isReadonly": true
+        },
+        {
+          "name": "Test",
+          "type": "String",
+          "description": "Test environments",
+          "isReadonly": true
+        },
+        {
+          "name": "Developement",
+          "type": "String",
+          "description": "Development environments",
+          "isReadonly": true
+        },
+        {
+          "name": "Production",
+          "type": "String",
+          "description": "Production environments",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsMSTimeZone",
+      "description": "Enumeration type Enums:MSTimeZone. Time Zones. Values are Microsoft time zone index numbers.",
+      "attributes": [
+        {
+          "name": "000",
+          "type": "String",
+          "description": "Dateline Standard Time: (GMT-12:00) International Date Line West",
+          "isReadonly": true
+        },
+        {
+          "name": "001",
+          "type": "String",
+          "description": "Samoa Standard Time: (GMT-11:00) Midway Island, Samoa",
+          "isReadonly": true
+        },
+        {
+          "name": "002",
+          "type": "String",
+          "description": "Hawaiian Standard Time: (GMT-10:00) Hawaii",
+          "isReadonly": true
+        },
+        {
+          "name": "003",
+          "type": "String",
+          "description": "Alaskan Standard Time: (GMT-09:00) Alaska",
+          "isReadonly": true
+        },
+        {
+          "name": "004",
+          "type": "String",
+          "description": "Pacific Standard Time: (GMT-08:00) Pacific Time (US and Canada); Tijuana",
+          "isReadonly": true
+        },
+        {
+          "name": "010",
+          "type": "String",
+          "description": "Mountain Standard Time: (GMT-07:00) Mountain Time (US and Canada)",
+          "isReadonly": true
+        },
+        {
+          "name": "013",
+          "type": "String",
+          "description": "Mexico Standard Time 2: (GMT-07:00) Chihuahua, La Paz, Mazatlan",
+          "isReadonly": true
+        },
+        {
+          "name": "015",
+          "type": "String",
+          "description": "U.S. Mountain Standard Time: (GMT-07:00) Arizona",
+          "isReadonly": true
+        },
+        {
+          "name": "020",
+          "type": "String",
+          "description": "Central Standard Time: (GMT-06:00) Central Time (US and Canada)",
+          "isReadonly": true
+        },
+        {
+          "name": "025",
+          "type": "String",
+          "description": "Canada Central Standard Time: (GMT-06:00) Saskatchewan",
+          "isReadonly": true
+        },
+        {
+          "name": "030",
+          "type": "String",
+          "description": "Mexico Standard Time: (GMT-06:00) Guadalajara, Mexico City, Monterrey",
+          "isReadonly": true
+        },
+        {
+          "name": "033",
+          "type": "String",
+          "description": "Central America Standard Time: (GMT-06:00) Central America",
+          "isReadonly": true
+        },
+        {
+          "name": "035",
+          "type": "String",
+          "description": "Eastern Standard Time: (GMT-05:00) Eastern Time (US and Canada)",
+          "isReadonly": true
+        },
+        {
+          "name": "040",
+          "type": "String",
+          "description": "U.S. Eastern Standard Time: (GMT-05:00) Indiana (East)",
+          "isReadonly": true
+        },
+        {
+          "name": "045",
+          "type": "String",
+          "description": "S.A. Pacific Standard Time: (GMT-05:00) Bogota, Lima, Quito",
+          "isReadonly": true
+        },
+        {
+          "name": "050",
+          "type": "String",
+          "description": "Atlantic Standard Time: (GMT-04:00) Atlantic Time (Canada)",
+          "isReadonly": true
+        },
+        {
+          "name": "055",
+          "type": "String",
+          "description": "S.A. Western Standard Time: (GMT-04:00) Caracas, La Paz",
+          "isReadonly": true
+        },
+        {
+          "name": "056",
+          "type": "String",
+          "description": "Pacific S.A. Standard Time: (GMT-04:00) Santiago",
+          "isReadonly": true
+        },
+        {
+          "name": "060",
+          "type": "String",
+          "description": "Newfoundland and Labrador Standard Time: (GMT-03:30) Newfoundland and Labrador",
+          "isReadonly": true
+        },
+        {
+          "name": "065",
+          "type": "String",
+          "description": "E. South America Standard Time: (GMT-03:00) Brasilia",
+          "isReadonly": true
+        },
+        {
+          "name": "070",
+          "type": "String",
+          "description": "S.A. Eastern Standard Time: (GMT-03:00) Buenos Aires, Georgetown",
+          "isReadonly": true
+        },
+        {
+          "name": "073",
+          "type": "String",
+          "description": "Greenland Standard Time: (GMT-03:00) Greenland",
+          "isReadonly": true
+        },
+        {
+          "name": "075",
+          "type": "String",
+          "description": "Mid-Atlantic Standard Time: (GMT-02:00) Mid-Atlantic",
+          "isReadonly": true
+        },
+        {
+          "name": "080",
+          "type": "String",
+          "description": "Azores Standard Time: (GMT-01:00) Azores",
+          "isReadonly": true
+        },
+        {
+          "name": "083",
+          "type": "String",
+          "description": "Cape Verde Standard Time: (GMT-01:00) Cape Verde Islands",
+          "isReadonly": true
+        },
+        {
+          "name": "085",
+          "type": "String",
+          "description": "GMT Standard Time: (GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London",
+          "isReadonly": true
+        },
+        {
+          "name": "090",
+          "type": "String",
+          "description": "Greenwich Standard Time: (GMT) Casablanca, Monrovia",
+          "isReadonly": true
+        },
+        {
+          "name": "095",
+          "type": "String",
+          "description": "Central Europe Standard Time: (GMT+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague",
+          "isReadonly": true
+        },
+        {
+          "name": "100",
+          "type": "String",
+          "description": "Central European Standard Time: (GMT+01:00) Sarajevo, Skopje, Warsaw, Zagreb",
+          "isReadonly": true
+        },
+        {
+          "name": "105",
+          "type": "String",
+          "description": "Romance Standard Time: (GMT+01:00) Brussels, Copenhagen, Madrid, Paris",
+          "isReadonly": true
+        },
+        {
+          "name": "110",
+          "type": "String",
+          "description": "W. Europe Standard Time: (GMT+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna",
+          "isReadonly": true
+        },
+        {
+          "name": "113",
+          "type": "String",
+          "description": "W. Central Africa Standard Time: (GMT+01:00) West Central Africa",
+          "isReadonly": true
+        },
+        {
+          "name": "115",
+          "type": "String",
+          "description": "E. Europe Standard Time: (GMT+02:00) Bucharest",
+          "isReadonly": true
+        },
+        {
+          "name": "120",
+          "type": "String",
+          "description": "Egypt Standard Time: (GMT+02:00) Cairo",
+          "isReadonly": true
+        },
+        {
+          "name": "125",
+          "type": "String",
+          "description": "FLE Standard Time: (GMT+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius",
+          "isReadonly": true
+        },
+        {
+          "name": "130",
+          "type": "String",
+          "description": "GTB Standard Time: (GMT+02:00) Athens, Istanbul, Minsk",
+          "isReadonly": true
+        },
+        {
+          "name": "135",
+          "type": "String",
+          "description": "Israel Standard Time: (GMT+02:00) Jerusalem",
+          "isReadonly": true
+        },
+        {
+          "name": "140",
+          "type": "String",
+          "description": "South Africa Standard Time: (GMT+02:00) Harare, Pretoria",
+          "isReadonly": true
+        },
+        {
+          "name": "145",
+          "type": "String",
+          "description": "Russian Standard Time: (GMT+03:00) Moscow, St. Petersburg, Volgograd",
+          "isReadonly": true
+        },
+        {
+          "name": "150",
+          "type": "String",
+          "description": "Arab Standard Time: (GMT+03:00) Kuwait, Riyadh",
+          "isReadonly": true
+        },
+        {
+          "name": "155",
+          "type": "String",
+          "description": "E. Africa Standard Time: (GMT+03:00) Nairobi",
+          "isReadonly": true
+        },
+        {
+          "name": "158",
+          "type": "String",
+          "description": "Arabic Standard Time: (GMT+03:00) Baghdad",
+          "isReadonly": true
+        },
+        {
+          "name": "160",
+          "type": "String",
+          "description": "Iran Standard Time: (GMT+03:30) Tehran",
+          "isReadonly": true
+        },
+        {
+          "name": "165",
+          "type": "String",
+          "description": "Arabian Standard Time: (GMT+04:00) Abu Dhabi, Muscat",
+          "isReadonly": true
+        },
+        {
+          "name": "170",
+          "type": "String",
+          "description": "Caucasus Standard Time: (GMT+04:00) Baku, Tbilisi, Yerevan",
+          "isReadonly": true
+        },
+        {
+          "name": "175",
+          "type": "String",
+          "description": "Transitional Islamic State of Afghanistan Standard Time: (GMT+04:30) Kabul",
+          "isReadonly": true
+        },
+        {
+          "name": "180",
+          "type": "String",
+          "description": "Ekaterinburg Standard Time: (GMT+05:00) Ekaterinburg",
+          "isReadonly": true
+        },
+        {
+          "name": "185",
+          "type": "String",
+          "description": "West Asia Standard Time: (GMT+05:00) Islamabad, Karachi, Tashkent",
+          "isReadonly": true
+        },
+        {
+          "name": "190",
+          "type": "String",
+          "description": "India Standard Time: (GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi",
+          "isReadonly": true
+        },
+        {
+          "name": "193",
+          "type": "String",
+          "description": "Nepal Standard Time: (GMT+05:45) Kathmandu",
+          "isReadonly": true
+        },
+        {
+          "name": "195",
+          "type": "String",
+          "description": "Central Asia Standard Time: (GMT+06:00) Astana, Dhaka",
+          "isReadonly": true
+        },
+        {
+          "name": "200",
+          "type": "String",
+          "description": "Sri Lanka Standard Time: (GMT+06:00) Sri Jayawardenepura",
+          "isReadonly": true
+        },
+        {
+          "name": "201",
+          "type": "String",
+          "description": "N. Central Asia Standard Time: (GMT+06:00) Almaty, Novosibirsk",
+          "isReadonly": true
+        },
+        {
+          "name": "203",
+          "type": "String",
+          "description": "Myanmar Standard Time: (GMT+06:30) Yangon (Rangoon)",
+          "isReadonly": true
+        },
+        {
+          "name": "205",
+          "type": "String",
+          "description": "S.E. Asia Standard Time: (GMT+07:00) Bangkok, Hanoi, Jakarta",
+          "isReadonly": true
+        },
+        {
+          "name": "207",
+          "type": "String",
+          "description": "North Asia Standard Time: (GMT+07:00) Krasnoyarsk",
+          "isReadonly": true
+        },
+        {
+          "name": "210",
+          "type": "String",
+          "description": "China Standard Time: (GMT+08:00) Beijing, Chongqing, Hong Kong SAR, Urumqi",
+          "isReadonly": true
+        },
+        {
+          "name": "215",
+          "type": "String",
+          "description": "Singapore Standard Time: (GMT+08:00) Kuala Lumpur, Singapore",
+          "isReadonly": true
+        },
+        {
+          "name": "220",
+          "type": "String",
+          "description": "Taipei Standard Time: (GMT+08:00) Taipei",
+          "isReadonly": true
+        },
+        {
+          "name": "225",
+          "type": "String",
+          "description": "W. Australia Standard Time: (GMT+08:00) Perth",
+          "isReadonly": true
+        },
+        {
+          "name": "227",
+          "type": "String",
+          "description": "North Asia East Standard Time: (GMT+08:00) Irkutsk, Ulaan Bataar",
+          "isReadonly": true
+        },
+        {
+          "name": "230",
+          "type": "String",
+          "description": "Korea Standard Time: (GMT+09:00) Seoul",
+          "isReadonly": true
+        },
+        {
+          "name": "235",
+          "type": "String",
+          "description": "Tokyo Standard Time: (GMT+09:00) Osaka, Sapporo, Tokyo",
+          "isReadonly": true
+        },
+        {
+          "name": "240",
+          "type": "String",
+          "description": "Yakutsk Standard Time: (GMT+09:00) Yakutsk",
+          "isReadonly": true
+        },
+        {
+          "name": "245",
+          "type": "String",
+          "description": "A.U.S. Central Standard Time: (GMT+09:30) Darwin",
+          "isReadonly": true
+        },
+        {
+          "name": "250",
+          "type": "String",
+          "description": "Cen. Australia Standard Time: (GMT+09:30) Adelaide",
+          "isReadonly": true
+        },
+        {
+          "name": "255",
+          "type": "String",
+          "description": "A.U.S. Eastern Standard Time: (GMT+10:00) Canberra, Melbourne, Sydney",
+          "isReadonly": true
+        },
+        {
+          "name": "260",
+          "type": "String",
+          "description": "E. Australia Standard Time: (GMT+10:00) Brisbane",
+          "isReadonly": true
+        },
+        {
+          "name": "265",
+          "type": "String",
+          "description": "Tasmania Standard Time: (GMT+10:00) Hobart",
+          "isReadonly": true
+        },
+        {
+          "name": "270",
+          "type": "String",
+          "description": "Vladivostok Standard Time: (GMT+10:00) Vladivostok",
+          "isReadonly": true
+        },
+        {
+          "name": "275",
+          "type": "String",
+          "description": "West Pacific Standard Time: (GMT+10:00) Guam, Port Moresby",
+          "isReadonly": true
+        },
+        {
+          "name": "280",
+          "type": "String",
+          "description": "Central Pacific Standard Time: (GMT+11:00) Magadan, Solomon Islands, New Caledonia",
+          "isReadonly": true
+        },
+        {
+          "name": "285",
+          "type": "String",
+          "description": "Fiji Islands Standard Time: (GMT+12:00) Fiji Islands, Kamchatka, Marshall Islands",
+          "isReadonly": true
+        },
+        {
+          "name": "290",
+          "type": "String",
+          "description": "New Zealand Standard Time: (GMT+12:00) Auckland, Wellington",
+          "isReadonly": true
+        },
+        {
+          "name": "300",
+          "type": "String",
+          "description": "Tonga Standard Time: (GMT+13:00) Nuku'alofa",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsPerformance",
+      "description": "Enumeration type Enums:Performance. Type of performance (low/medium/high)",
+      "attributes": [
+        {
+          "name": "Low",
+          "type": "String",
+          "description": "Low (20%)",
+          "isReadonly": true
+        },
+        {
+          "name": "Medium",
+          "type": "String",
+          "description": "Medium (60%)",
+          "isReadonly": true
+        },
+        {
+          "name": "High",
+          "type": "String",
+          "description": "High (80%)",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsRAM",
+      "description": "Enumeration type Enums:RAM. Possible RAM sizes",
+      "attributes": [
+        {
+          "name": "128",
+          "type": "String",
+          "description": "128 MB",
+          "isReadonly": true
+        },
+        {
+          "name": "256",
+          "type": "String",
+          "description": "256 MB",
+          "isReadonly": true
+        },
+        {
+          "name": "512",
+          "type": "String",
+          "description": "512 MB",
+          "isReadonly": true
+        },
+        {
+          "name": "1024",
+          "type": "String",
+          "description": "1 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "2048",
+          "type": "String",
+          "description": "2 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "3584",
+          "type": "String",
+          "description": "3.6 GB (ESX 2 max)",
+          "isReadonly": true
+        },
+        {
+          "name": "4096",
+          "type": "String",
+          "description": "4 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "6144",
+          "type": "String",
+          "description": "6 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "8192",
+          "type": "String",
+          "description": "8 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "10240",
+          "type": "String",
+          "description": "10 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "12288",
+          "type": "String",
+          "description": "12 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "14336",
+          "type": "String",
+          "description": "14 GB",
+          "isReadonly": true
+        },
+        {
+          "name": "16384",
+          "type": "String",
+          "description": "16 GB",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "EnumsvCPU",
+      "description": "Enumeration type Enums:vCPU. Number of virtual CPUs",
+      "attributes": [
+        {
+          "name": "1",
+          "type": "String",
+          "description": "VM with 1 vCPU",
+          "isReadonly": true
+        },
+        {
+          "name": "2",
+          "type": "String",
+          "description": "VM with 2 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "3",
+          "type": "String",
+          "description": "VM with 3 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "4",
+          "type": "String",
+          "description": "VM with 4 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "5",
+          "type": "String",
+          "description": "VM with 5 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "6",
+          "type": "String",
+          "description": "VM with 6 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "7",
+          "type": "String",
+          "description": "VM with 7 vCPUs",
+          "isReadonly": true
+        },
+        {
+          "name": "8",
+          "type": "String",
+          "description": "VM with 8 vCPUs",
+          "isReadonly": true
+        }
+      ],
+      "methods": []
+    }
+  ]
+}

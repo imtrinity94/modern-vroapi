@@ -44,6 +44,10 @@
     "name": "Dynamic Types"
   },
   {
+    "id": "o11n-plugin-enums",
+    "name": "Enumeration"
+  },
+  {
     "id": "o11n-plugin-f5",
     "name": "F5 BIG-IP"
   },
@@ -74,6 +78,10 @@
   {
     "id": "o11n-plugin-powershell",
     "name": "PowerShell"
+  },
+  {
+    "id": "o11n-plugin-purestorage",
+    "name": "Pure Storage"
   },
   {
     "id": "o11n-plugin-redis",

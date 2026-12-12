@@ -2,7 +2,7 @@ import {
     Leaf, Boxes, Mail, Globe,
     Terminal, Database, Wrench, Gauge,
     Settings, Waypoints,
-    FileCode, Package, type LucideIcon
+    FileCode, Package, ListOrdered, type LucideIcon
 } from 'lucide-react';
 
 export interface PluginMetadata {
@@ -26,6 +26,7 @@ export const PLUGIN_META: Record<string, PluginMetadata> = {
     'o11n-plugin-cohesity': { image: `${import.meta.env.BASE_URL}icons/cohesity.png`, color: 'lime', tags: ['3RD PARTY'], downloadUrl: 'https://github.com/cohesity/cohesity-vra-blueprints/releases' },
     'o11n-plugin-crypto': { icon: Leaf, color: 'emerald', tags: ['3RD PARTY'], downloadUrl: 'https://github.com/vmware-archive/o11n-plugin-crypto', version: '1.1.0.32' },
     'o11n-plugin-dynamictypes': { icon: Boxes, color: 'purple', tags: ['IN-BUILT'], version: '1.4.2.24140226' },
+    'o11n-plugin-enums': { icon: ListOrdered, color: 'purple', tags: ['IN-BUILT'], version: '9.1.2.0.25907470' },
     'o11n-plugin-f5': { image: `${import.meta.env.BASE_URL}icons/f5.png`, color: 'red', tags: ['3RD PARTY', 'OFFICIAL'], downloadUrl: 'https://vcf.broadcom.com/vsc/services/details/vrealize-orchestrator-plug-in-for-f5-big-ip11-1-1?slug=true', version: '4.1.0.2' },
     'o11n-plugin-infoblox': { image: `${import.meta.env.BASE_URL}icons/infoblox.png`, color: 'emerald', tags: ['3RD PARTY', 'OFFICIAL'], downloadUrl: 'https://docs.infoblox.com/space/ipamvmware8x/52048987/Introduction', version: '6.3.0.1351' },
     'o11n-plugin-jsonpath': { icon: Leaf, color: 'emerald', tags: ['3RD PARTY'], downloadUrl: `${import.meta.env.BASE_URL}plugins/o11nplugin-jsonpath-1.0.2.zip`, version: '1.0.2' }, // Keeping previous version for JsonPath as not in list
@@ -33,6 +34,7 @@ export const PLUGIN_META: Record<string, PluginMetadata> = {
     'o11n-plugin-mail': { icon: Mail, color: 'amber', tags: ['IN-BUILT'], version: '8.3.0.24114285' },
     'o11n-plugin-net': { icon: Globe, color: 'blue', tags: ['IN-BUILT'], version: '8.3.0.24114285' },
     'o11n-plugin-powershell': { image: `${import.meta.env.BASE_URL}icons/powershell.png`, color: 'blue', tags: ['IN-BUILT'], version: '1.2.0.24105055' },
+    'o11n-plugin-purestorage': { image: `${import.meta.env.BASE_URL}icons/purestorage.png`, color: 'orange', tags: ['3RD PARTY', 'OFFICIAL'], downloadUrl: 'https://support.everpuredata.com/r/i2jAA1qqzoPewCzniW766g/UTFee0d9ZmViwdqa2f2jwQ', version: '4.1.0.2308071048' },
     'o11n-plugin-redis': { image: `${import.meta.env.BASE_URL}icons/redis.png`, color: 'red', tags: ['3RD PARTY'], version: '1.0.0.1.0.0' },
     'o11n-plugin-rest': { icon: Settings, color: 'green', tags: ['IN-BUILT'], version: '2.6.0.24114287' },
     'o11n-plugin-snmp': { icon: Waypoints, color: 'orange', tags: ['IN-BUILT'], version: '1.1.0.24114283' },
