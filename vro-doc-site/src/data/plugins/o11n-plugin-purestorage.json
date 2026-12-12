@@ -3,1707 +3,6 @@
   "description": "API Reference for Pure Storage",
   "classes": [
     {
-      "name": "_PSDirectoryExportManager",
-      "description": "Provides Read operations for Directory Export objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getDirectoryExports",
-          "description": "Returns list of all the Directory Export object from the Pure Storage FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDirectoryExport[]"
-        },
-        {
-          "name": "getDirectoryExport",
-          "description": "Returns the Directory Export object for given export name.",
-          "parameters": "directoryExportName: String, policyName: String, session: PSRestSession",
-          "returnType": "PSDirectoryExport"
-        },
-        {
-          "name": "findByConnection",
-          "description": "Returns the Directory Export object List for given FlashArray Connection.",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSDirectoryExport[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSDirectoryManager",
-      "description": "Provides Read operations for Directory objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getDirectory",
-          "description": "Returns the Directory object for given name.",
-          "parameters": "directoryName: String, session: PSRestSession",
-          "returnType": "PSDirectory"
-        },
-        {
-          "name": "getDirectories",
-          "description": "Returns list of all the Directory object from the Pure Storage FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDirectory[]"
-        },
-        {
-          "name": "findByConnection",
-          "description": "Returns the Directory object List for given FlashArray Connection.",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSDirectory[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSDirectoryQuotaManager",
-      "description": "Provides Read operations for Directory Quota objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "findByConnection",
-          "description": "Returns the Directory Quota object List for given FlashArray Connection.",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSDirectoryQuota[]"
-        },
-        {
-          "name": "getDirectoryQuotas",
-          "description": "Returns list of all the Directory Quota object from the Pure Storage FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDirectoryQuota[]"
-        },
-        {
-          "name": "getDirectoryQuota",
-          "description": "Returns the Directory Quota object for given quota name.",
-          "parameters": "quotaRuleName: String, directoryName: String, session: PSRestSession",
-          "returnType": "PSDirectoryQuota"
-        }
-      ]
-    },
-    {
-      "name": "_PSFileSystemManager",
-      "description": "Provides Read operations for FileSystem objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getFileSystem",
-          "description": "Returns the FileSystem object for given name.",
-          "parameters": "fileSystemName: String, session: PSRestSession",
-          "returnType": "PSFileSystem"
-        },
-        {
-          "name": "findByConnection",
-          "description": "Returns the FileSystem object List for given FlashArray Connection.",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSFileSystem[]"
-        },
-        {
-          "name": "getFileSystems",
-          "description": "Returns list of all the FileSystem object from the Pure Storage FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSFileSystem[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSFlashArrayConnectionManager",
-      "description": "Provides CRUD operations for FlashArrayConnection objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getFlashArrayConnection",
-          "description": "",
-          "parameters": "name: String",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "getFlashArrayConnections",
-          "description": "",
-          "parameters": "",
-          "returnType": "PSFlashArrayConnection[]"
-        },
-        {
-          "name": "getPure1RegisteredFlashArrayConnections",
-          "description": "",
-          "parameters": "pure1ConnectionName: String",
-          "returnType": "PSFlashArrayConnection[]"
-        },
-        {
-          "name": "removeFlashArrayConnection",
-          "description": "Remove FlashArray Connection details for given connection name.",
-          "parameters": "name: String",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "updateFlashArrayConnection",
-          "description": "Update FlashArray Connection details for given connection name.",
-          "parameters": "name: String, connection: PSFlashArrayConnection",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "invalidateFlashArrayConnection",
-          "description": "",
-          "parameters": "connectionName: String",
-          "returnType": "void"
-        },
-        {
-          "name": "addFlashArrayConnection",
-          "description": "Add FlashArray Connection details for given connection.",
-          "parameters": "connection: PSFlashArrayConnection",
-          "returnType": "PSFlashArrayConnection"
-        }
-      ]
-    },
-    {
-      "name": "_PSFlashArrayManager",
-      "description": "Provides CRUD operations for FlashArray objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getAllApiVersions",
-          "description": "Lists all api versions. URL must contain '/api' e.g. https://array-01a.example.com/api",
-          "parameters": "arrayURL: String",
-          "returnType": "String"
-        },
-        {
-          "name": "runAPI",
-          "description": "resourceURI : resource complete URL . e.g. : /network/vif/ct0.eth1.100, jsonPayload : Body in JSON format, httpMethod : HTTP Method . Acceptable methods : GET, PUT, POST, DELETE. session : Session to use with this request. E.g. In vRO it can be get using code : var session = PSSessionManager.getSession(connection); Here connection can be workflow parameter OR one can get connection by name using available action in vRO.",
-          "parameters": "resourceURI: String, jsonPayload: String, httpMethod: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "runFlashArrayAPIWithGet",
-          "description": "Lists the attributes for the array, including the array name, Purity version and Purity revision number. Can also display historical performance or capacity data. Note: This method include '?' after base url, provide rest of the parameter string in params",
-          "parameters": "params: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "updateFlashArrayBySession",
-          "description": "Modifies the attributes for the array. At least one parameter must be specified.",
-          "parameters": "updateRequest: PSArrayUpdateRequest, session: PSRestSession",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "updateFlashArray",
-          "description": "Modifies the attributes for the array. At least one parameter must be specified.",
-          "parameters": "array: PSFlashArray, updateRequest: PSArrayUpdateRequest",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "getFlashArray",
-          "description": "Returns the FlashArray for given FlashArray connection.",
-          "parameters": "connection: PSFlashArrayConnection",
-          "returnType": "PSFlashArray"
-        },
-        {
-          "name": "getAllFlashArrays",
-          "description": "List of All flash arrays connected to all available connections in vRO",
-          "parameters": "",
-          "returnType": "PSFlashArray[]"
-        },
-        {
-          "name": "getFlashArrayByName",
-          "description": "return FlashArray object for the corresponding name",
-          "parameters": "name: String",
-          "returnType": "PSFlashArray"
-        },
-        {
-          "name": "getRemoteFlashArray",
-          "description": "Returns the Remote FlashArrays connected with given FlashArray connection.",
-          "parameters": "connection: PSFlashArrayConnection",
-          "returnType": "PSRemoteFlashArray[]"
-        },
-        {
-          "name": "getFlashArrayNetwork",
-          "description": "Returns the list of iSCSI addresses for the FlashArrays.",
-          "parameters": "connection: PSFlashArrayConnection",
-          "returnType": "String[]"
-        },
-        {
-          "name": "updateFlashArraySyslogserver",
-          "description": "Update Array with specified Syslogserver List",
-          "parameters": "array: PSFlashArray, syslogserverList: Array",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "updateFlashArraySenderdomain",
-          "description": "Update Array with specified senderdomain name",
-          "parameters": "array: PSFlashArray, senderdomain: String",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "updateFlashArrayNtpServer",
-          "description": "Update Array with specified Ntpserver List",
-          "parameters": "array: PSFlashArray, ntpserver: Array",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "updateFlashArrayDNS",
-          "description": "Update Array with specified DNS Object",
-          "parameters": "session: PSRestSession, nameserversList: Array, domainName: String",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "createAlertWatchers",
-          "description": "Post Email ID to receive Purity alert messages.",
-          "parameters": "alertID: String, session: PSRestSession",
-          "returnType": "Boolean"
-        },
-        {
-          "name": "connectRemoteFlashArray",
-          "description": "Connect a remote flash array connecton and returns the flash array object.",
-          "parameters": "connectionKey: String, managementAddress: String, replicationAddress: String, type: Array, session: PSRestSession",
-          "returnType": "PSRemoteFlashArray"
-        },
-        {
-          "name": "disconnectRemoteFlashArray",
-          "description": "Disconnect the remote flash array and returns the name of rFA.",
-          "parameters": "rFA: PSRemoteFlashArray, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "getRemoteFlashArrayByName",
-          "description": "Returns the RemoteFlashArray object for given name.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSRemoteFlashArray"
-        },
-        {
-          "name": "getFAConnectionForRemoteFlashArray",
-          "description": "Returns the flash array connection for a given remot flash array.",
-          "parameters": "rFA: PSRemoteFlashArray",
-          "returnType": "PSFlashArrayConnection"
-        }
-      ]
-    },
-    {
-      "name": "_PSFlashBladeConnectionManager",
-      "description": "Provides CRUD operations for FlashBladeConnection objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "addFlashBladeConnection",
-          "description": "Add FlashBlade Connection details for given connection.",
-          "parameters": "connection: PSFlashBladeConnection",
-          "returnType": "PSFlashBladeConnection"
-        },
-        {
-          "name": "updateFlashBladeConnection",
-          "description": "Update FlashBlade Connection details for given connection name.",
-          "parameters": "name: String, connection: PSFlashBladeConnection",
-          "returnType": "PSFlashBladeConnection"
-        },
-        {
-          "name": "removeFlashBladeConnection",
-          "description": "Remove FlashBlade Connection details for given connection name.",
-          "parameters": "name: String",
-          "returnType": "PSFlashBladeConnection"
-        },
-        {
-          "name": "getFlashBladeConnections",
-          "description": "",
-          "parameters": "",
-          "returnType": "PSFlashBladeConnection[]"
-        },
-        {
-          "name": "getFlashBladeConnection",
-          "description": "",
-          "parameters": "name: String",
-          "returnType": "PSFlashBladeConnection"
-        },
-        {
-          "name": "invalidateFlashBladeConnection",
-          "description": "",
-          "parameters": "connectionName: String",
-          "returnType": "void"
-        },
-        {
-          "name": "getPure1RegisteredFlashBladeConnections",
-          "description": "",
-          "parameters": "pure1ConnectionName: String",
-          "returnType": "PSFlashBladeConnection[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSFlashBladeManager",
-      "description": "Provides CRUD operations for FlashBlade objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "runAPI",
-          "description": "resourceURI : resource complete URL . e.g. : /network/vif/ct0.eth1.100, jsonPayload : Body in JSON format, httpMethod : HTTP Method . Acceptable methods : GET, PUT, POST, DELETE. session : Session to use with this request. E.g. In vRO it can be get using code : var session = PSSessionManager.getSession(connection); Here connection can be workflow parameter OR one can get connection by name using available action in vRO.",
-          "parameters": "connection: PSFlashBladeConnection, resourceURI: String, jsonPayload: String, httpMethod: String",
-          "returnType": "String"
-        },
-        {
-          "name": "getAllFlashBladeApiVersions",
-          "description": "Lists all api versions. URL must contain '/api' e.g. https://blade-01a.example.com/api",
-          "parameters": "versionURL: String",
-          "returnType": "String"
-        },
-        {
-          "name": "getFlashBlade",
-          "description": "Returns the FlashBlade for given FlashBlade connection.",
-          "parameters": "connection: PSFlashBladeConnection",
-          "returnType": "ResponseEntity"
-        }
-      ]
-    },
-    {
-      "name": "_PSHostGroupManager",
-      "description": "Provides CRUD operations for HostGroups objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getAll",
-          "description": "Returns list of each and every host group present in different flasharray connections",
-          "parameters": "",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "getHostGroups",
-          "description": "Returns the list of Host Group objects.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "getAllVolumeConnections",
-          "description": "Lists volumes associated with the specified host groups and the LUNs used to address them.",
-          "parameters": "hostGroupName: String, session: PSRestSession",
-          "returnType": "PSHgroupVolume[]"
-        },
-        {
-          "name": "getHostGroup",
-          "description": "Returns the Host Group object.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "createHostGroup",
-          "description": "Creates a Host Group object",
-          "parameters": "hostGroupName: String, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "createHostGroupWithHostList",
-          "description": "Creates a Host Group object with list of Hosts",
-          "parameters": "hostGroupName: String, hostlist: Array, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "createHostGroupWithHostGroupRequest",
-          "description": "Creates a Host Group object using HostGroupRequest Object",
-          "parameters": "hostGroupRequest: PSHostGroupRequest, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "updateHostGroup",
-          "description": "Adds, removes, or modifies host members of the host group using HostGroupRequest Object . At least one parameter must be specified.",
-          "parameters": "hostGroupName: String, hostGroupRequest: PSHostGroupRequest, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "updateHostGroupByJsonString",
-          "description": "Adds, removes, or modifies host members of the Host Group using jsonBody as string. At least one parameter must be specified.",
-          "parameters": "hostGroupName: String, jsonBody: String, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "deleteHostGroup",
-          "description": "Deletes the specified host Group. You must disconnect all volumes and remove all hosts from the Host Group before deleting the host group.",
-          "parameters": "hostGroupName: String, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "connectVolumeToHostGroup",
-          "description": "Connects a volume to all hosts in the specified host group.",
-          "parameters": "hostGroupName: String, session: PSRestSession, volumeName: String",
-          "returnType": "PSHostVolume"
-        },
-        {
-          "name": "disconnectVolumeFromHostGroup",
-          "description": "Breaks the connections between all hosts associated with the host group and the specified volume.",
-          "parameters": "hostGroupName: String, session: PSRestSession, volumeName: String",
-          "returnType": "PSHostVolume"
-        },
-        {
-          "name": "getHostsOfHgroup",
-          "description": "Returns the Host Group object.",
-          "parameters": "hgName: PSHostGroup, session: PSRestSession",
-          "returnType": "PSHgroupHost[]"
-        },
-        {
-          "name": "renameHostGroup",
-          "description": "Rename the specified HostGroup with new Name.",
-          "parameters": "hgName: PSHostGroup, newHostGroupName: String, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "addHostListToHostGroup",
-          "description": "Connect Host to the specified HostGroup.",
-          "parameters": "hgName: PSHostGroup, hostlist: Array, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "removeHostListFromHostGroup",
-          "description": "disconnect Hosts from the specified HostGroup.",
-          "parameters": "hgName: PSHostGroup, remhostlist: Array, session: PSRestSession",
-          "returnType": "PSHostGroup"
-        },
-        {
-          "name": "getFAConnectionForHostGroup",
-          "description": "For getting the FlashArray connection for a given hostGroup object",
-          "parameters": "hostGroup: PSHostGroup",
-          "returnType": "PSFlashArrayConnection"
-        }
-      ]
-    },
-    {
-      "name": "_PSHostManager",
-      "description": "Provides CRUD operations for HostManager objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getHost",
-          "description": "Returns the Host object for given name.",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "getAll",
-          "description": "Returns list of each and every host present in different flasharray connections",
-          "parameters": "",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "findByConnection",
-          "description": "Returns the Host object List for given FlashArray Connection.",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "getHosts",
-          "description": "Returns list of all the Host object from the Pure Storage FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "getAllVolumeConnections",
-          "description": "Returns lists of volumes associated with the specified host and the LUNs used to address them.",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSHostVolume[]"
-        },
-        {
-          "name": "createHost",
-          "description": "Creates a host with the specified name",
-          "parameters": "host: PSHost, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "updateHostByHostUpdateRequest",
-          "description": "Modifies the attributes for the specified Host using HostUpdateRequest Object.",
-          "parameters": "hostName: String, session: PSRestSession, updateRequest: PSHostUpdateRequest",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "updateHostByJsonString",
-          "description": "Modifies the attributes for the specified Host using jsonBody string.",
-          "parameters": "hostName: String, session: PSRestSession, jsonBody: String",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "deleteHost",
-          "description": "Removes the specified host object. Hosts cannot be deleted while they have private connections to volumes or while they are associated with host groups.",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "getPrivateVolumeConnections",
-          "description": "Returns lists of private volumes associated with the specified hostand the LUNs used to address them.",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSHostVolume[]"
-        },
-        {
-          "name": "getSharedVolumeConnections",
-          "description": "Returns lists of shared volumes associated with the specified host and the LUNs used to address them.",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSHostVolume[]"
-        },
-        {
-          "name": "connectVolumeToHost",
-          "description": "Connect a specified volume to the specified host Object.",
-          "parameters": "hostName: String, session: PSRestSession, volumeName: String",
-          "returnType": "PSHostVolume"
-        },
-        {
-          "name": "disconnectVolumeFromHost",
-          "description": "Breaks the connection between a host and volume.",
-          "parameters": "hostName: String, session: PSRestSession, volumeName: String",
-          "returnType": "PSHostVolume"
-        },
-        {
-          "name": "renameHost",
-          "description": "Rename the specified Host with new Name.",
-          "parameters": "host: PSHost, newHostName: String, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "addWWNtoHost",
-          "description": "Add WWN to the specified Host.",
-          "parameters": "host: PSHost, addwwnlist: Array, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "removeWWNOfHost",
-          "description": "Remove WWN from the specified Host.",
-          "parameters": "host: PSHost, remwwnlist: Array, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "addIQNtoHost",
-          "description": "Add IQN to the specified Host.",
-          "parameters": "host: PSHost, iqnlist: Array, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "removeIQNOfHost",
-          "description": "Remove IQN from the specified Host.",
-          "parameters": "host: PSHost, remiqnlist: Array, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "getHgroupofHost",
-          "description": "get host group of specified Host.",
-          "parameters": "host: PSHost, session: PSRestSession",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "getFAConnectionForHost",
-          "description": "For getting the FlashArray connection for a given Host object",
-          "parameters": "host: PSHost",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "setHostPersonalities",
-          "description": "Set the Host personality to the specified host",
-          "parameters": "personality: String, name: String, session: PSRestSession",
-          "returnType": "PSHost"
-        },
-        {
-          "name": "getPreferredArrayListForHost",
-          "description": "For getting the FlashArray connection for a given Host object",
-          "parameters": "host: PSHost",
-          "returnType": "String[]"
-        },
-        {
-          "name": "updateHostsPreferredArray",
-          "description": "Modifies the attributes for the specified Host using jsonBody string.",
-          "parameters": "host: PSHost, session: PSRestSession, arrays: Array",
-          "returnType": "PSHost"
-        }
-      ]
-    },
-    {
-      "name": "_PSJWTManager",
-      "description": "Generates JWT token.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "generatePurityRest2ClientApiSubjToken",
-          "description": "Generates JWT token for Purity REST 2.x Client API",
-          "parameters": "privateKeyFromUser: String, user: String, keyId: String, clientId: String, clientName: String",
-          "returnType": "String"
-        },
-        {
-          "name": "getOrgId",
-          "description": "This method will return Pure Org Id in JSON format for an access token",
-          "parameters": "accessToken: String",
-          "returnType": "String"
-        },
-        {
-          "name": "generateJWT",
-          "description": "Generates JWT token",
-          "parameters": "privateKeyFromUser: String, user: String",
-          "returnType": "String"
-        }
-      ]
-    },
-    {
-      "name": "_PSPodManager",
-      "description": "Provides CRUD operations for PodManager objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "createPod",
-          "description": "Creates a Pod object to the Pure Storage FlashArray.",
-          "parameters": "podName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "updatePod",
-          "description": "Modifies a Pod.",
-          "parameters": "podName: String, podRequest: PSPodRequest, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "deletePod",
-          "description": "Destroys the specified Pod.",
-          "parameters": "podName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "deletePods",
-          "description": "Destroys the specified Pod.",
-          "parameters": "pods: Array, session: PSRestSession, isEradicate: boolean",
-          "returnType": "String"
-        },
-        {
-          "name": "eradicatePod",
-          "description": "Eradicates the specified Pod or pod snapshot.",
-          "parameters": "podName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "eradicatePods",
-          "description": "Eradicates the Pods",
-          "parameters": "pods: Array, session: PSRestSession",
-          "returnType": "PSPod[]"
-        },
-        {
-          "name": "stretchPod",
-          "description": "Stretches a pod to a peer array.",
-          "parameters": "podName: String, arrayName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "unstretchPod",
-          "description": "Unstretches a pod to a peer array.",
-          "parameters": "podName: String, arrayName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "getConnectionByName",
-          "description": "Returns updated Pod object after renaming it.",
-          "parameters": "podId: String",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "renamePod",
-          "description": "Returns updated Pod object after renaming it.",
-          "parameters": "podName: String, newPodName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "getPodStatus",
-          "description": "Get Pod status.",
-          "parameters": "arrays: Array",
-          "returnType": "String[]"
-        },
-        {
-          "name": "getPods",
-          "description": "Lists all volumes",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSPod[]"
-        },
-        {
-          "name": "getVolumesOfPod",
-          "description": "Returns all Volumes for a given Pod.",
-          "parameters": "podName: String, session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "getProtectionGroupsOfPod",
-          "description": "Returns all ProtectionGroups for a given Pod.",
-          "parameters": "podName: String, session: PSRestSession",
-          "returnType": "PSPodProtectionGroup[]"
-        },
-        {
-          "name": "getDestroyedPods",
-          "description": "Returns list of all Destroyed Pod object from the FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDestroyedPod[]"
-        },
-        {
-          "name": "deleteMultiplePods",
-          "description": "Delete multiple Pods",
-          "parameters": "pods: Array, session: PSRestSession",
-          "returnType": "PSPod[]"
-        },
-        {
-          "name": "recoverPods",
-          "description": "For recovery/Undelete the destroyed pod.",
-          "parameters": "pods: Array, session: PSRestSession",
-          "returnType": "PSPod[]"
-        },
-        {
-          "name": "getPod",
-          "description": "Returns the Protection Group object from the FlashArray with the specified name.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSPod"
-        }
-      ]
-    },
-    {
-      "name": "_PSProtectionGroupManager",
-      "description": "Provides CRUD operations for ProtectionGroupManager objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getAll",
-          "description": "Returns list of each and every protection group present in different flasharray connections",
-          "parameters": "",
-          "returnType": "PSProtectionGroup[]"
-        },
-        {
-          "name": "getProtectionGroups",
-          "description": "Returns list of all the Protection Group object from the FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSProtectionGroup[]"
-        },
-        {
-          "name": "getDestroyedProtectionGroups",
-          "description": "Returns list of all Destroyed Protection Group object from the FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDestroyedProtectionGroup[]"
-        },
-        {
-          "name": "getProtectionGroup",
-          "description": "Returns the Protection Group object from the FlashArray with the specified name.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "createProtectionGroup",
-          "description": "Creates a ProtectionGroup object to the Pure Storage FlashArray.",
-          "parameters": "protectionGroupName: String, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "createProtectionGroupWithHost",
-          "description": "Creates a Protection Group with specified name and list of hosts to the Pure Storage FlashArray.",
-          "parameters": "protectionGroupName: String, session: PSRestSession, hosts: Array",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "updateProtectionGroup",
-          "description": "Modifies a Protection Group, its snapshot/replication schedule or its retention policy using ProtectionGroupRequest object. At least one parameter must be specified.",
-          "parameters": "protectionGroupName: String, protectionGroupRequest: PSProtectionGroupRequest, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "deleteProtectionGroup",
-          "description": "Destroys the specified Protection Group or protection group snapshot.",
-          "parameters": "protectionGroupName: String, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "eradicateProtectionGroup",
-          "description": "Eradicates the specified Protection Group or protection group snapshot.",
-          "parameters": "protectionGroupName: String, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "getProtectionGroupsWithParam",
-          "description": "Returns list of all the Protection Group object from the FlashArray based upon the input parameter.",
-          "parameters": "session: PSRestSession, filter: String",
-          "returnType": "PSProtectionGroup[]"
-        },
-        {
-          "name": "getVolumesOfProtectionGroup",
-          "description": "Returns all Volumes for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupVolume[]"
-        },
-        {
-          "name": "getPGSnapshotsOfProtectionGroup",
-          "description": "Returns all Snapshots for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot[]"
-        },
-        {
-          "name": "getRemoteProtectionGroups",
-          "description": "Returns list of all the Remote Protection Group object from the FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSRemoteProtectionGroup[]"
-        },
-        {
-          "name": "renameProtectionGroup",
-          "description": "Returns updated Protection Group object after renaming it.",
-          "parameters": "pGroup: PSProtectionGroup, newpgName: String, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "addVolumetoProtectionGroup",
-          "description": "Returns updated Protection Group object with new volumes from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, volumelist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "addHostGrouptoProtectionGroup",
-          "description": "Returns updated Protection Group object with new hostGroups from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, hgrouplist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "addHosttoProtectionGroup",
-          "description": "Returns updated Protection Group object with new hosts from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, hostlist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "addRemoteFAtoProtectionGroup",
-          "description": "Returns updated Protection Group object added with new remote FlashArrays.",
-          "parameters": "pGroup: PSProtectionGroup, remoteFAs: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "removeVolumefromProtectionGroup",
-          "description": "Returns updated Protection Group object after removing volume from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, volumelist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "removeHostGrouptoProtectionGroup",
-          "description": "Returns updated Protection Group object after removing hostGroup from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, hgrouplist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "removeHosttoProtectionGroup",
-          "description": "Returns updated Protection Group object after removing host from the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, hostlist: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "removeRemoteFAtoProtectionGroup",
-          "description": "Returns updated Protection Group object added after removing remote FlashArrays.",
-          "parameters": "pGroup: PSProtectionGroup, remoteFAs: Array, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "undeleteProtectionGroup",
-          "description": "Returns updated Protection Group object after undeleting it.",
-          "parameters": "pGroup: PSDestroyedProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "getHostsOfProtectionGroup",
-          "description": "Returns all Hosts for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "getHostGroupsOfProtectionGroup",
-          "description": "Returns all HostGroups for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "getConnectionByProtectionGroup",
-          "description": "Returns all FA Connection for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "enableLocalPolicy",
-          "description": "Returns updated Protection Group object after enabling local policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "disableLocalPolicy",
-          "description": "Returns updated Protection Group object after disabling local policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "enableRemotePolicy",
-          "description": "Returns updated Protection Group object after enabling remote policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "disableRemotePolicy",
-          "description": "Returns updated Protection Group object after disabling remote policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "changeLocalPolicy",
-          "description": "Returns updated Protection Group object after changing local policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, snapFrequency: Integer, snapAt: Integer, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "changeRemotePolicy",
-          "description": "Returns updated Protection Group object after changing remote policy in the FlashArray.",
-          "parameters": "pGroup: PSProtectionGroup, replicateFrequency: Integer, replicateAt: Integer, start: Long, end: Long, session: PSRestSession",
-          "returnType": "PSProtectionGroupRequest"
-        },
-        {
-          "name": "getlatestPGSnapshotOfProtectionGroup",
-          "description": "Returns latest Snapshot for a given Protection Group.",
-          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "getSourceProtectionGroup",
-          "description": "Returns the list of Protection groups created on current flash array.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSProtectionGroup[]"
-        },
-        {
-          "name": "getRemoteProtectionGroupByName",
-          "description": "Returns the Remote protection group for given name.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSRemoteProtectionGroup"
-        },
-        {
-          "name": "getRemotePGSnapshot",
-          "description": "Returns the list of protection group snapshot for remote protection group .",
-          "parameters": "rPG: PSRemoteProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot[]"
-        },
-        {
-          "name": "getFAConnectionForRemotePG",
-          "description": "Returns the Flash array connection for a givne remote protection group.",
-          "parameters": "rPG: PSRemoteProtectionGroup",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "getRemoteFlashArraysOfProtectionGroup",
-          "description": "Returns the list of remote flash arrays for a given protection group.",
-          "parameters": "pg: PSProtectionGroup, session: PSRestSession",
-          "returnType": "PSRemoteFlashArray[]"
-        },
-        {
-          "name": "getRemoteFlashArrayOfRemotePG",
-          "description": "Returns Remote Flash Array names of given remote protection group.",
-          "parameters": "rPG: PSRemoteProtectionGroup, session: PSRestSession",
-          "returnType": "String[]"
-        },
-        {
-          "name": "getLatestPGSnapshotOfRemotePG",
-          "description": "Returns latest Snapshot for a given Remote Protection Group.",
-          "parameters": "pGroup: PSRemoteProtectionGroup, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "getAvailableElements",
-          "description": "Get the list of element obtained after removing list of elements from other list",
-          "parameters": "listOfElement: Array, elementsToRemove: Array",
-          "returnType": "String[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSProtectionGroupSnapshotManager",
-      "description": "Provides CRUD operations for ProtectionGroupSnapshotManager objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "createProtectionGroupSnapshots",
-          "description": "Creates a ProtectionGroupSnapshot object to the Pure Storage FlashArray.",
-          "parameters": "source: Array, suffix: String, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot[]"
-        },
-        {
-          "name": "createProtectionGroupSnapshotsWithReplicateNow",
-          "description": "Creates a ProtectionGroupSnapshot with replicate_now option to the Pure Storage FlashArray.",
-          "parameters": "source: Array, suffix: String, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot[]"
-        },
-        {
-          "name": "getProtectionGroupSnapshotwithName",
-          "description": "Returns the Protection Group Snapshot object from the FlashArray with the specified name.",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "getVolumeSnaphotsOfProtectionGroupSnaphot",
-          "description": "Returns the Volume Snapshot objects for ProtectionGroup Snapshot",
-          "parameters": "pgroupSnapshotName: String, session: PSRestSession",
-          "returnType": "PSSnapshot[]"
-        },
-        {
-          "name": "deletePGroupSnapshotObject",
-          "description": "Destroys the specified Protection Group snapshot.",
-          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "getDestroyedProtectionGroupSnapshots",
-          "description": "List all the destroyed Protection Group Snapshots during session",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot[]"
-        },
-        {
-          "name": "eradicateProtectionGroupSnapshot",
-          "description": "Eradicates the specified Protection Group Snapshot.",
-          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "undeleteProtectionGroupSnapshot",
-          "description": "Returns updated Protection Group Snapshot object after undeleting it.",
-          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
-          "returnType": "PSProtectionGroupSnapshot"
-        },
-        {
-          "name": "getProtectionGroupfromSnapshot",
-          "description": "Returns the Protection Group object from the FlashArray with the specified name of ProtectionGroup Snapshot.",
-          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
-          "returnType": "PSProtectionGroup"
-        },
-        {
-          "name": "getConnectionByProtectionGroupSnapshot",
-          "description": "Returns all FA Connection for a given Protection Group Snapshot.",
-          "parameters": "pGroupSnap: PSProtectionGroupSnapshot",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "createVolumeByPGroupSnapshot",
-          "description": "Returns new Volume object from Protection Group Snapshot.",
-          "parameters": "pgSnap: PSProtectionGroupSnapshot, suffix: String, session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "getReplicationStatusOfPGSnap",
-          "description": "Returns the boolean value for status of replication of Protection Group Snapshot.",
-          "parameters": "pgSnap: PSProtectionGroupSnapshot, session: PSRestSession",
-          "returnType": "boolean"
-        },
-        {
-          "name": "getVolumeSnapshotsOfProtectionGroupSnapshots",
-          "description": "Lists the Volume Snapshots of ProtectionGroup Snapshots",
-          "parameters": "parentID: String",
-          "returnType": "PSSnapshot[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSProtocolEndpointManager",
-      "description": "Provides CRUD operations for ProtocolEndpoint objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "findAll",
-          "description": "",
-          "parameters": "query: String",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getAvailableProtocolEndpointList",
-          "description": "List all the Protocol Endpoints of session",
-          "parameters": "connectedVolumes: Array, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getAvailableProtocolEndpointListForHost",
-          "description": "List all the Protocol Endpoints of session",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getAvailableProtocolEndpointListForHostGroup",
-          "description": "List all the Protocol Endpoints of session",
-          "parameters": "hostGroupName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "connectToHost",
-          "description": "Connects to Host",
-          "parameters": "protocolEndpoints: Array, hostName: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "disconnectFromHost",
-          "description": "Disconnects from Host",
-          "parameters": "protocolEndpoints: Array, hostName: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "getConnectedProtocolEndpointList",
-          "description": "List all the Protocol Endpoints of session",
-          "parameters": "connectedVolumes: Array, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getConnectedProtocolEndpointListForHost",
-          "description": "List all the Protocol Endpoints of session",
-          "parameters": "hostName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getConnectedProtocolEndpointListForHostGroup",
-          "description": "List all the Protocol Endpoints of HostGroup",
-          "parameters": "hostGroupName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getHosts",
-          "description": "Lists all hosts",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "connectToHostGroup",
-          "description": "Connects to Host Group",
-          "parameters": "protocolEndpoints: Array, hostGroupName: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "disconnectFromHostGroup",
-          "description": "Disconnects from Host Group",
-          "parameters": "protocolEndpoints: Array, hGroupName: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "getHostGroups",
-          "description": "Lists all host Groups",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "getProtocolEndpointsBySession",
-          "description": "List all the destroyed volume during session",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "createProtocolEndpoint",
-          "description": "Creates a Protocol Endpoint object to the Pure Storage FlashArray.",
-          "parameters": "protocolEndpointName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint"
-        },
-        {
-          "name": "getProtocolEndpoints",
-          "description": "List all the destroyed volume during session",
-          "parameters": "flashArrayConnection: PSFlashArrayConnection",
-          "returnType": "PSProtocolEndpoint[]"
-        },
-        {
-          "name": "getProtocolEndPoint",
-          "description": "Lists the attributes for the specified volume",
-          "parameters": "protocolEndpointName: String, session: PSRestSession",
-          "returnType": "PSProtocolEndpoint"
-        }
-      ]
-    },
-    {
-      "name": "_PSPure1ConnectionManager",
-      "description": "Provides CRUD operations for Pure1 Connection objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "addPure1Connection",
-          "description": "Add Pure1 Connection details for given connection.",
-          "parameters": "connection: PSPure1Connection",
-          "returnType": "PSPure1Connection"
-        },
-        {
-          "name": "executePure1Apis",
-          "description": "Execute Pure1 APIs",
-          "parameters": "url: String, method: String, pure1Connection: PSPure1Connection, requestBody: String",
-          "returnType": "ResponseEntity"
-        },
-        {
-          "name": "createAccessToken",
-          "description": "Create AccessCode for Pure1",
-          "parameters": "url: String, newJwt: String",
-          "returnType": "String"
-        },
-        {
-          "name": "createAccessTokenViaProxy",
-          "description": "Create AccessCode for Pure1 via HTTP Proxy",
-          "parameters": "url: String, newJwt: String, httpProxyHost: String, httpProxyPort: String, httpProxyUsername: String, httpProxyPassword: String, httpProxyScheme: String",
-          "returnType": "String"
-        },
-        {
-          "name": "getPure1Connections",
-          "description": "",
-          "parameters": "",
-          "returnType": "PSPure1Connection[]"
-        },
-        {
-          "name": "getPure1Connection",
-          "description": "",
-          "parameters": "name: String",
-          "returnType": "PSPure1Connection"
-        },
-        {
-          "name": "invalidatePure1Connection",
-          "description": "",
-          "parameters": "connectionName: String",
-          "returnType": "void"
-        },
-        {
-          "name": "removePure1Connection",
-          "description": "Remove Pure1Connection details for given connection name.",
-          "parameters": "connectionName: String, deleteFlashArrayAndFlashBladeConnection: boolean",
-          "returnType": "PSPure1Connection"
-        },
-        {
-          "name": "updatePure1Connection",
-          "description": "Update Pure1Connection details for given connection name.",
-          "parameters": "oldConnectionName: String, pure1Connection: PSPure1Connection",
-          "returnType": "PSPure1Connection"
-        },
-        {
-          "name": "isPure1ConnectionExistsByOrgId",
-          "description": "This method will check whether a Pure1 Organization is registered or not",
-          "parameters": "orgId: String",
-          "returnType": "boolean"
-        }
-      ]
-    },
-    {
-      "name": "_PSRSAKeyGenManager",
-      "description": "Generates RSA key-pair.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "generatePublicPrivateKey",
-          "description": "Generates RSA Key",
-          "parameters": "",
-          "returnType": "Properties"
-        }
-      ]
-    },
-    {
-      "name": "_PSSessionManager",
-      "description": "Provides operations for SessionManager objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getSession",
-          "description": "Return the session for given FlashArray Connection.",
-          "parameters": "connection: PSFlashArrayConnection",
-          "returnType": "PSRestSession"
-        },
-        {
-          "name": "getSessionByName",
-          "description": "Return the session for given connection name.",
-          "parameters": "connectionName: String",
-          "returnType": "PSRestSession"
-        },
-        {
-          "name": "deleteSession",
-          "description": "Invalidate the given session.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSRestSession"
-        }
-      ]
-    },
-    {
-      "name": "_PSSnapshotManager",
-      "description": "Provides CRUD operations for Snapshot objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getSnapshots",
-          "description": "Lists all snapshots",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSSnapshot[]"
-        },
-        {
-          "name": "getSnapshot",
-          "description": "Lists the attributes for the specified snapshot",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "createSnapshot",
-          "description": "Creates snapshots of selected volumes",
-          "parameters": "source: Array, suffix: String, session: PSRestSession",
-          "returnType": "PSSnapshot[]"
-        },
-        {
-          "name": "renameSnapshot",
-          "description": "Renames snapshot. Refer API document for validations",
-          "parameters": "name: String, newSnapshotName: String, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "removeSnapshotByName",
-          "description": "Destroys the snapshot",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "eradicateSnapshot",
-          "description": "Eradicates the Snapshot",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "removeSnapshot",
-          "description": "Destroys the snapshot. Note - Cannot destroy snapshot if it belongs to a protection group snapshot.",
-          "parameters": "snapshotObj: PSSnapshot, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "getAllSnapshots",
-          "description": "Lists all snapshots of all the connections",
-          "parameters": "",
-          "returnType": "PSSnapshot[]"
-        },
-        {
-          "name": "getDestroyedSnapshots",
-          "description": "Returns the destroyed snapshot list object.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDestroyedSnapshot[]"
-        },
-        {
-          "name": "undeleteSnapshot",
-          "description": "Returns the recovered snapshot",
-          "parameters": "dSnap: PSDestroyedSnapshot, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "createVolumeFromSnapshot",
-          "description": "Create volume from Snapshot given",
-          "parameters": "name: String, snap: PSSnapshot, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getFAConnectionForSnapshot",
-          "description": "For getting the FlashArray connection for a given Snapshot object",
-          "parameters": "snapshot: PSSnapshot",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "getVolumeFromSnapshot",
-          "description": "Returns the volume for a given snapshot.",
-          "parameters": "snapshot: PSSnapshot, session: PSRestSession",
-          "returnType": "PSVolume"
-        }
-      ]
-    },
-    {
-      "name": "_PSVolumeGroupManager",
-      "description": "Provides CRUD operations for Volume objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getVolumeGroup",
-          "description": "Lists the attributes for the specified volumeGroup",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "getVolumesOfVolumeGroup",
-          "description": "Returns all Volumes for a given Volume Group.",
-          "parameters": "vGroup: PSVolumeGroup, session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "getDestroyedVolumeGroups",
-          "description": "Returns list of all Destroyed Volume Group object from the FlashArray.",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDestroyedVolumeGroup[]"
-        },
-        {
-          "name": "removeVolumeGroup",
-          "description": "Destroys the volumeGroup",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "deleteVolumeGroups",
-          "description": "Destroys the specified Pod.",
-          "parameters": "volGroups: Array, session: PSRestSession, isEradicate: boolean",
-          "returnType": "String"
-        },
-        {
-          "name": "eradicateVolumeGroup",
-          "description": "Eradicates the volumeGroup",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "eradicateVolumeGroups",
-          "description": "Eradicates the volumeGroup",
-          "parameters": "volumeGroups: Array, session: PSRestSession",
-          "returnType": "PSVolumeGroup[]"
-        },
-        {
-          "name": "renameVolumeGroup",
-          "description": "Renames the volumeGroup",
-          "parameters": "name: String, newVolumeGroupName: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "updateVolumeGroup",
-          "description": "Updates the volumeGroup",
-          "parameters": "volumeGroupName: String, volumeGroup: PSVolumeGroup, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "createVolumeGroup",
-          "description": "Create the volumeGroup",
-          "parameters": "name: String, qosSupport: boolean, iopsLimit: String, bandwidthLimit: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "deleteMultipleVolumeGroups",
-          "description": "Delete multiple volumeGroup",
-          "parameters": "volGroups: Array, session: PSRestSession",
-          "returnType": "PSVolumeGroup[]"
-        },
-        {
-          "name": "recoverVolumeGroups",
-          "description": "For recovery/Undelete the destroyed volumeGroup.",
-          "parameters": "volumeGroups: Array, session: PSRestSession",
-          "returnType": "PSVolumeGroup[]"
-        },
-        {
-          "name": "setIOPSLimitForVolumeGroup",
-          "description": "Set the IOPS Limit on volumeGroup",
-          "parameters": "iopsLimit: String, volumeGroupObject: PSVolumeGroup",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "setBandwidthLimitForVolumeGroup",
-          "description": "Set the Bandwidth Limit on volumeGroup",
-          "parameters": "bandwidthLimit: String, volumeGroupObject: PSVolumeGroup",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "getQoSInfoForVolumeGroup",
-          "description": "Get QoS info of the volume group",
-          "parameters": "volumeGroupObject: PSVolumeGroup",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "getVolumeGroups",
-          "description": "Lists all volumes",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSVolumeGroup[]"
-        }
-      ]
-    },
-    {
-      "name": "_PSVolumeManager",
-      "description": "Provides CRUD operations for Volume objects.",
-      "attributes": [],
-      "methods": [
-        {
-          "name": "getVolume",
-          "description": "Lists the attributes for the specified volume",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "createVolumeByCopySource",
-          "description": "Creates new volume by copying existing volume.",
-          "parameters": "name: String, source: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "createNewVolume",
-          "description": "Creates a new volume",
-          "parameters": "name: String, size: String, qosSupport: boolean, bandwidthLimit: String, iopsLimit: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "createVolume",
-          "description": "Creates a new volume. The following arguments are mutually exclusive [['size'], ['source']]",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "isVolumeExists",
-          "description": "Check if volume exists.",
-          "parameters": "name: String, source: String, session: PSRestSession",
-          "returnType": "boolean"
-        },
-        {
-          "name": "overwriteVolumeByCopySource",
-          "description": "Overwrites volume by copying existing volume.",
-          "parameters": "name: String, source: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "increaseVolumeSize",
-          "description": "Increases size of the volume",
-          "parameters": "name: String, size: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "updateVolumeName",
-          "description": "Renames the volume",
-          "parameters": "name: String, newVolumeName: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "updateVolume",
-          "description": "Updates the volume",
-          "parameters": "volumeName: String, volume: PSVolume, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "truncateVolumeSize",
-          "description": "Truncates the volume",
-          "parameters": "name: String, size: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "removeVolumeByName",
-          "description": "Destroys the volume",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "eradicateVolume",
-          "description": "Eradicates the volume",
-          "parameters": "name: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "removeVolume",
-          "description": "Destroys the volume",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getVolumes",
-          "description": "Lists all volumes",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "getAllVolumes",
-          "description": "Lists all volumes of all the connections",
-          "parameters": "",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "formatSize",
-          "description": "Returns the size in proper format (e.g in KB,MB,GB or TB)",
-          "parameters": "size: String",
-          "returnType": "String"
-        },
-        {
-          "name": "getDestroyedVolume",
-          "description": "List all the destroyed volume during session",
-          "parameters": "session: PSRestSession",
-          "returnType": "PSDestroyedVolume[]"
-        },
-        {
-          "name": "getSnapshotsForGivenVolume",
-          "description": "List all the snapshots of a particular volume.",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSSnapshot[]"
-        },
-        {
-          "name": "getlatestVolumeSnapshot",
-          "description": "Returns latest Snapshot for a given Protection Group.",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSSnapshot"
-        },
-        {
-          "name": "getProtectionGroupForVolume",
-          "description": "List all the Protection group for a given volume.",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSProtectionGroup[]"
-        },
-        {
-          "name": "getHostsForVolume",
-          "description": "List all the Hosts for a particular Volume.",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSHost[]"
-        },
-        {
-          "name": "getHostGroupsForVolume",
-          "description": "List all the HostGroups for a given voume.",
-          "parameters": "volume: PSVolume, session: PSRestSession",
-          "returnType": "PSHostGroup[]"
-        },
-        {
-          "name": "recoverVolume",
-          "description": "For recovery/Undelete the destroyed volume.",
-          "parameters": "dVol: PSDestroyedVolume, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getFAConnectionForVolume",
-          "description": "For getting the FlashArray connection",
-          "parameters": "volume: PSVolume",
-          "returnType": "PSFlashArrayConnection"
-        },
-        {
-          "name": "getVolumesOfVgOrPod",
-          "description": "For getting volumes related to VolGroup OR Pod or FlashArray",
-          "parameters": "moveInOrOut: String, vGorPod: String, session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "getVolumesForVgOrPod",
-          "description": "For getting volumes related to VolGroup OR Pod or FlashArray",
-          "parameters": "charToMatch: String, session: PSRestSession",
-          "returnType": "PSVolume[]"
-        },
-        {
-          "name": "moveInOrMoveOutVolume",
-          "description": "Updates the volume",
-          "parameters": "volumeName: String, container: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "moveInOrMoveOutVolumes",
-          "description": "Move In/Out volumes from VolumeGroup/Pod.",
-          "parameters": "volumes: Array, container: String, session: PSRestSession",
-          "returnType": "String"
-        },
-        {
-          "name": "returnVolumeGroupForVolume",
-          "description": "Get VolumeGroup for Volume",
-          "parameters": "volumeName: String, session: PSRestSession",
-          "returnType": "PSVolumeGroup"
-        },
-        {
-          "name": "returnPodForVolume",
-          "description": "Get Pod for volume",
-          "parameters": "volumeName: String, session: PSRestSession",
-          "returnType": "PSPod"
-        },
-        {
-          "name": "assignBandwidth",
-          "description": "Assign bandWidth limit to the volume",
-          "parameters": "volumeName: String, bandwidthLimit: String, iopsLimit: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getBandwidthOfVolume",
-          "description": "Retrieve bandwidth limit of the volume",
-          "parameters": "volumeName: String, session: PSRestSession",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "setIOPSLimitForVolume",
-          "description": "Set the IOPS Limit on volume",
-          "parameters": "iopsLimit: String, volumeObject: PSVolume",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "setBandwidthLimitForVolume",
-          "description": "Set the Bandwidth Limit on volume",
-          "parameters": "bandwidthLimit: String, volumeObject: PSVolume",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getQoSInfoForVolume",
-          "description": "Get QoS info of the volume",
-          "parameters": "volumeObject: PSVolume",
-          "returnType": "PSVolume"
-        },
-        {
-          "name": "getVolumeGroupByVolume",
-          "description": "Get VolumeGroup for Volume",
-          "parameters": "volumeObject: PSVolume",
-          "returnType": "PSVolumeGroup"
-        }
-      ]
-    },
-    {
       "name": "PSApiClientCredentials",
       "description": "API Client Credentials objects.",
       "attributes": [
@@ -2417,6 +716,31 @@
       ]
     },
     {
+      "name": "PSDirectoryExportManager",
+      "description": "Provides Read operations for Directory Export objects. Singleton: call its methods directly, for example PSDirectoryExportManager.getDirectoryExports().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getDirectoryExports",
+          "description": "Returns list of all the Directory Export object from the Pure Storage FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDirectoryExport[]"
+        },
+        {
+          "name": "getDirectoryExport",
+          "description": "Returns the Directory Export object for given export name.",
+          "parameters": "directoryExportName: String, policyName: String, session: PSRestSession",
+          "returnType": "PSDirectoryExport"
+        },
+        {
+          "name": "findByConnection",
+          "description": "Returns the Directory Export object List for given FlashArray Connection.",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSDirectoryExport[]"
+        }
+      ]
+    },
+    {
       "name": "PSDirectoryFileSystem",
       "description": "Directory File System",
       "attributes": [
@@ -2434,6 +758,31 @@
         }
       ],
       "methods": []
+    },
+    {
+      "name": "PSDirectoryManager",
+      "description": "Provides Read operations for Directory objects. Singleton: call its methods directly, for example PSDirectoryManager.getDirectory().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getDirectory",
+          "description": "Returns the Directory object for given name.",
+          "parameters": "directoryName: String, session: PSRestSession",
+          "returnType": "PSDirectory"
+        },
+        {
+          "name": "getDirectories",
+          "description": "Returns list of all the Directory object from the Pure Storage FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDirectory[]"
+        },
+        {
+          "name": "findByConnection",
+          "description": "Returns the Directory object List for given FlashArray Connection.",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSDirectory[]"
+        }
+      ]
     },
     {
       "name": "PSDirectoryQuota",
@@ -2510,6 +859,31 @@
       ]
     },
     {
+      "name": "PSDirectoryQuotaManager",
+      "description": "Provides Read operations for Directory Quota objects. Singleton: call its methods directly, for example PSDirectoryQuotaManager.findByConnection().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findByConnection",
+          "description": "Returns the Directory Quota object List for given FlashArray Connection.",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSDirectoryQuota[]"
+        },
+        {
+          "name": "getDirectoryQuotas",
+          "description": "Returns list of all the Directory Quota object from the Pure Storage FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDirectoryQuota[]"
+        },
+        {
+          "name": "getDirectoryQuota",
+          "description": "Returns the Directory Quota object for given quota name.",
+          "parameters": "quotaRuleName: String, directoryName: String, session: PSRestSession",
+          "returnType": "PSDirectoryQuota"
+        }
+      ]
+    },
+    {
       "name": "PSFileSystem",
       "description": "File System objects.",
       "attributes": [
@@ -2556,6 +930,31 @@
           "description": "Returns the session to this FlashArray, using Credentials which are used to discover this array.",
           "parameters": "",
           "returnType": "PSRestSession"
+        }
+      ]
+    },
+    {
+      "name": "PSFileSystemManager",
+      "description": "Provides Read operations for FileSystem objects. Singleton: call its methods directly, for example PSFileSystemManager.getFileSystem().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getFileSystem",
+          "description": "Returns the FileSystem object for given name.",
+          "parameters": "fileSystemName: String, session: PSRestSession",
+          "returnType": "PSFileSystem"
+        },
+        {
+          "name": "findByConnection",
+          "description": "Returns the FileSystem object List for given FlashArray Connection.",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSFileSystem[]"
+        },
+        {
+          "name": "getFileSystems",
+          "description": "Returns list of all the FileSystem object from the Pure Storage FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSFileSystem[]"
         }
       ]
     },
@@ -2885,6 +1284,176 @@
       ]
     },
     {
+      "name": "PSFlashArrayConnectionManager",
+      "description": "Provides CRUD operations for FlashArrayConnection objects. Singleton: call its methods directly, for example PSFlashArrayConnectionManager.getFlashArrayConnection().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getFlashArrayConnection",
+          "description": "",
+          "parameters": "name: String",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "getFlashArrayConnections",
+          "description": "",
+          "parameters": "",
+          "returnType": "PSFlashArrayConnection[]"
+        },
+        {
+          "name": "getPure1RegisteredFlashArrayConnections",
+          "description": "",
+          "parameters": "pure1ConnectionName: String",
+          "returnType": "PSFlashArrayConnection[]"
+        },
+        {
+          "name": "removeFlashArrayConnection",
+          "description": "Remove FlashArray Connection details for given connection name.",
+          "parameters": "name: String",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "updateFlashArrayConnection",
+          "description": "Update FlashArray Connection details for given connection name.",
+          "parameters": "name: String, connection: PSFlashArrayConnection",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "invalidateFlashArrayConnection",
+          "description": "",
+          "parameters": "connectionName: String",
+          "returnType": "void"
+        },
+        {
+          "name": "addFlashArrayConnection",
+          "description": "Add FlashArray Connection details for given connection.",
+          "parameters": "connection: PSFlashArrayConnection",
+          "returnType": "PSFlashArrayConnection"
+        }
+      ]
+    },
+    {
+      "name": "PSFlashArrayManager",
+      "description": "Provides CRUD operations for FlashArray objects. Singleton: call its methods directly, for example PSFlashArrayManager.getAllApiVersions().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getAllApiVersions",
+          "description": "Lists all api versions. URL must contain '/api' e.g. https://array-01a.example.com/api",
+          "parameters": "arrayURL: String",
+          "returnType": "String"
+        },
+        {
+          "name": "runAPI",
+          "description": "resourceURI : resource complete URL . e.g. : /network/vif/ct0.eth1.100, jsonPayload : Body in JSON format, httpMethod : HTTP Method . Acceptable methods : GET, PUT, POST, DELETE. session : Session to use with this request. E.g. In vRO it can be get using code : var session = PSSessionManager.getSession(connection); Here connection can be workflow parameter OR one can get connection by name using available action in vRO.",
+          "parameters": "resourceURI: String, jsonPayload: String, httpMethod: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "runFlashArrayAPIWithGet",
+          "description": "Lists the attributes for the array, including the array name, Purity version and Purity revision number. Can also display historical performance or capacity data. Note: This method include '?' after base url, provide rest of the parameter string in params",
+          "parameters": "params: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "updateFlashArrayBySession",
+          "description": "Modifies the attributes for the array. At least one parameter must be specified.",
+          "parameters": "updateRequest: PSArrayUpdateRequest, session: PSRestSession",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "updateFlashArray",
+          "description": "Modifies the attributes for the array. At least one parameter must be specified.",
+          "parameters": "array: PSFlashArray, updateRequest: PSArrayUpdateRequest",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "getFlashArray",
+          "description": "Returns the FlashArray for given FlashArray connection.",
+          "parameters": "connection: PSFlashArrayConnection",
+          "returnType": "PSFlashArray"
+        },
+        {
+          "name": "getAllFlashArrays",
+          "description": "List of All flash arrays connected to all available connections in vRO",
+          "parameters": "",
+          "returnType": "PSFlashArray[]"
+        },
+        {
+          "name": "getFlashArrayByName",
+          "description": "return FlashArray object for the corresponding name",
+          "parameters": "name: String",
+          "returnType": "PSFlashArray"
+        },
+        {
+          "name": "getRemoteFlashArray",
+          "description": "Returns the Remote FlashArrays connected with given FlashArray connection.",
+          "parameters": "connection: PSFlashArrayConnection",
+          "returnType": "PSRemoteFlashArray[]"
+        },
+        {
+          "name": "getFlashArrayNetwork",
+          "description": "Returns the list of iSCSI addresses for the FlashArrays.",
+          "parameters": "connection: PSFlashArrayConnection",
+          "returnType": "String[]"
+        },
+        {
+          "name": "updateFlashArraySyslogserver",
+          "description": "Update Array with specified Syslogserver List",
+          "parameters": "array: PSFlashArray, syslogserverList: Array",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "updateFlashArraySenderdomain",
+          "description": "Update Array with specified senderdomain name",
+          "parameters": "array: PSFlashArray, senderdomain: String",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "updateFlashArrayNtpServer",
+          "description": "Update Array with specified Ntpserver List",
+          "parameters": "array: PSFlashArray, ntpserver: Array",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "updateFlashArrayDNS",
+          "description": "Update Array with specified DNS Object",
+          "parameters": "session: PSRestSession, nameserversList: Array, domainName: String",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "createAlertWatchers",
+          "description": "Post Email ID to receive Purity alert messages.",
+          "parameters": "alertID: String, session: PSRestSession",
+          "returnType": "Boolean"
+        },
+        {
+          "name": "connectRemoteFlashArray",
+          "description": "Connect a remote flash array connecton and returns the flash array object.",
+          "parameters": "connectionKey: String, managementAddress: String, replicationAddress: String, type: Array, session: PSRestSession",
+          "returnType": "PSRemoteFlashArray"
+        },
+        {
+          "name": "disconnectRemoteFlashArray",
+          "description": "Disconnect the remote flash array and returns the name of rFA.",
+          "parameters": "rFA: PSRemoteFlashArray, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "getRemoteFlashArrayByName",
+          "description": "Returns the RemoteFlashArray object for given name.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSRemoteFlashArray"
+        },
+        {
+          "name": "getFAConnectionForRemoteFlashArray",
+          "description": "Returns the flash array connection for a given remot flash array.",
+          "parameters": "rFA: PSRemoteFlashArray",
+          "returnType": "PSFlashArrayConnection"
+        }
+      ]
+    },
+    {
       "name": "PSFlashBlade",
       "description": "FlashBladeobject.",
       "attributes": [
@@ -2979,6 +1548,80 @@
           ],
           "returnType": "constructor",
           "example": "var myPSFlashBladeConnection = new PSFlashBladeConnection(name, baseUrl, apiToken, pure1ConnectionName);"
+        }
+      ]
+    },
+    {
+      "name": "PSFlashBladeConnectionManager",
+      "description": "Provides CRUD operations for FlashBladeConnection objects. Singleton: call its methods directly, for example PSFlashBladeConnectionManager.addFlashBladeConnection().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "addFlashBladeConnection",
+          "description": "Add FlashBlade Connection details for given connection.",
+          "parameters": "connection: PSFlashBladeConnection",
+          "returnType": "PSFlashBladeConnection"
+        },
+        {
+          "name": "updateFlashBladeConnection",
+          "description": "Update FlashBlade Connection details for given connection name.",
+          "parameters": "name: String, connection: PSFlashBladeConnection",
+          "returnType": "PSFlashBladeConnection"
+        },
+        {
+          "name": "removeFlashBladeConnection",
+          "description": "Remove FlashBlade Connection details for given connection name.",
+          "parameters": "name: String",
+          "returnType": "PSFlashBladeConnection"
+        },
+        {
+          "name": "getFlashBladeConnections",
+          "description": "",
+          "parameters": "",
+          "returnType": "PSFlashBladeConnection[]"
+        },
+        {
+          "name": "getFlashBladeConnection",
+          "description": "",
+          "parameters": "name: String",
+          "returnType": "PSFlashBladeConnection"
+        },
+        {
+          "name": "invalidateFlashBladeConnection",
+          "description": "",
+          "parameters": "connectionName: String",
+          "returnType": "void"
+        },
+        {
+          "name": "getPure1RegisteredFlashBladeConnections",
+          "description": "",
+          "parameters": "pure1ConnectionName: String",
+          "returnType": "PSFlashBladeConnection[]"
+        }
+      ]
+    },
+    {
+      "name": "PSFlashBladeManager",
+      "description": "Provides CRUD operations for FlashBlade objects. Singleton: call its methods directly, for example PSFlashBladeManager.runAPI().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "runAPI",
+          "description": "resourceURI : resource complete URL . e.g. : /network/vif/ct0.eth1.100, jsonPayload : Body in JSON format, httpMethod : HTTP Method . Acceptable methods : GET, PUT, POST, DELETE. session : Session to use with this request. E.g. In vRO it can be get using code : var session = PSSessionManager.getSession(connection); Here connection can be workflow parameter OR one can get connection by name using available action in vRO.",
+          "parameters": "connection: PSFlashBladeConnection, resourceURI: String, jsonPayload: String, httpMethod: String",
+          "returnType": "String"
+        },
+        {
+          "name": "getAllFlashBladeApiVersions",
+          "description": "Lists all api versions. URL must contain '/api' e.g. https://blade-01a.example.com/api",
+          "parameters": "versionURL: String",
+          "returnType": "String"
+        },
+        {
+          "name": "getFlashBlade",
+          "description": "Returns the FlashBlade for given FlashBlade connection.",
+          "parameters": "connection: PSFlashBladeConnection",
+          "returnType": "ResponseEntity"
         }
       ]
     },
@@ -3290,6 +1933,115 @@
       ]
     },
     {
+      "name": "PSHostGroupManager",
+      "description": "Provides CRUD operations for HostGroups objects. Singleton: call its methods directly, for example PSHostGroupManager.getAll().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getAll",
+          "description": "Returns list of each and every host group present in different flasharray connections",
+          "parameters": "",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "getHostGroups",
+          "description": "Returns the list of Host Group objects.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "getAllVolumeConnections",
+          "description": "Lists volumes associated with the specified host groups and the LUNs used to address them.",
+          "parameters": "hostGroupName: String, session: PSRestSession",
+          "returnType": "PSHgroupVolume[]"
+        },
+        {
+          "name": "getHostGroup",
+          "description": "Returns the Host Group object.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "createHostGroup",
+          "description": "Creates a Host Group object",
+          "parameters": "hostGroupName: String, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "createHostGroupWithHostList",
+          "description": "Creates a Host Group object with list of Hosts",
+          "parameters": "hostGroupName: String, hostlist: Array, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "createHostGroupWithHostGroupRequest",
+          "description": "Creates a Host Group object using HostGroupRequest Object",
+          "parameters": "hostGroupRequest: PSHostGroupRequest, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "updateHostGroup",
+          "description": "Adds, removes, or modifies host members of the host group using HostGroupRequest Object . At least one parameter must be specified.",
+          "parameters": "hostGroupName: String, hostGroupRequest: PSHostGroupRequest, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "updateHostGroupByJsonString",
+          "description": "Adds, removes, or modifies host members of the Host Group using jsonBody as string. At least one parameter must be specified.",
+          "parameters": "hostGroupName: String, jsonBody: String, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "deleteHostGroup",
+          "description": "Deletes the specified host Group. You must disconnect all volumes and remove all hosts from the Host Group before deleting the host group.",
+          "parameters": "hostGroupName: String, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "connectVolumeToHostGroup",
+          "description": "Connects a volume to all hosts in the specified host group.",
+          "parameters": "hostGroupName: String, session: PSRestSession, volumeName: String",
+          "returnType": "PSHostVolume"
+        },
+        {
+          "name": "disconnectVolumeFromHostGroup",
+          "description": "Breaks the connections between all hosts associated with the host group and the specified volume.",
+          "parameters": "hostGroupName: String, session: PSRestSession, volumeName: String",
+          "returnType": "PSHostVolume"
+        },
+        {
+          "name": "getHostsOfHgroup",
+          "description": "Returns the Host Group object.",
+          "parameters": "hgName: PSHostGroup, session: PSRestSession",
+          "returnType": "PSHgroupHost[]"
+        },
+        {
+          "name": "renameHostGroup",
+          "description": "Rename the specified HostGroup with new Name.",
+          "parameters": "hgName: PSHostGroup, newHostGroupName: String, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "addHostListToHostGroup",
+          "description": "Connect Host to the specified HostGroup.",
+          "parameters": "hgName: PSHostGroup, hostlist: Array, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "removeHostListFromHostGroup",
+          "description": "disconnect Hosts from the specified HostGroup.",
+          "parameters": "hgName: PSHostGroup, remhostlist: Array, session: PSRestSession",
+          "returnType": "PSHostGroup"
+        },
+        {
+          "name": "getFAConnectionForHostGroup",
+          "description": "For getting the FlashArray connection for a given hostGroup object",
+          "parameters": "hostGroup: PSHostGroup",
+          "returnType": "PSFlashArrayConnection"
+        }
+      ]
+    },
+    {
       "name": "PSHostGroupRequest",
       "description": "Host Group Request Object.",
       "attributes": [
@@ -3319,6 +2071,151 @@
         }
       ],
       "methods": []
+    },
+    {
+      "name": "PSHostManager",
+      "description": "Provides CRUD operations for HostManager objects. Singleton: call its methods directly, for example PSHostManager.getHost().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getHost",
+          "description": "Returns the Host object for given name.",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "getAll",
+          "description": "Returns list of each and every host present in different flasharray connections",
+          "parameters": "",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "findByConnection",
+          "description": "Returns the Host object List for given FlashArray Connection.",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "getHosts",
+          "description": "Returns list of all the Host object from the Pure Storage FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "getAllVolumeConnections",
+          "description": "Returns lists of volumes associated with the specified host and the LUNs used to address them.",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSHostVolume[]"
+        },
+        {
+          "name": "createHost",
+          "description": "Creates a host with the specified name",
+          "parameters": "host: PSHost, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "updateHostByHostUpdateRequest",
+          "description": "Modifies the attributes for the specified Host using HostUpdateRequest Object.",
+          "parameters": "hostName: String, session: PSRestSession, updateRequest: PSHostUpdateRequest",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "updateHostByJsonString",
+          "description": "Modifies the attributes for the specified Host using jsonBody string.",
+          "parameters": "hostName: String, session: PSRestSession, jsonBody: String",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "deleteHost",
+          "description": "Removes the specified host object. Hosts cannot be deleted while they have private connections to volumes or while they are associated with host groups.",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "getPrivateVolumeConnections",
+          "description": "Returns lists of private volumes associated with the specified hostand the LUNs used to address them.",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSHostVolume[]"
+        },
+        {
+          "name": "getSharedVolumeConnections",
+          "description": "Returns lists of shared volumes associated with the specified host and the LUNs used to address them.",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSHostVolume[]"
+        },
+        {
+          "name": "connectVolumeToHost",
+          "description": "Connect a specified volume to the specified host Object.",
+          "parameters": "hostName: String, session: PSRestSession, volumeName: String",
+          "returnType": "PSHostVolume"
+        },
+        {
+          "name": "disconnectVolumeFromHost",
+          "description": "Breaks the connection between a host and volume.",
+          "parameters": "hostName: String, session: PSRestSession, volumeName: String",
+          "returnType": "PSHostVolume"
+        },
+        {
+          "name": "renameHost",
+          "description": "Rename the specified Host with new Name.",
+          "parameters": "host: PSHost, newHostName: String, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "addWWNtoHost",
+          "description": "Add WWN to the specified Host.",
+          "parameters": "host: PSHost, addwwnlist: Array, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "removeWWNOfHost",
+          "description": "Remove WWN from the specified Host.",
+          "parameters": "host: PSHost, remwwnlist: Array, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "addIQNtoHost",
+          "description": "Add IQN to the specified Host.",
+          "parameters": "host: PSHost, iqnlist: Array, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "removeIQNOfHost",
+          "description": "Remove IQN from the specified Host.",
+          "parameters": "host: PSHost, remiqnlist: Array, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "getHgroupofHost",
+          "description": "get host group of specified Host.",
+          "parameters": "host: PSHost, session: PSRestSession",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "getFAConnectionForHost",
+          "description": "For getting the FlashArray connection for a given Host object",
+          "parameters": "host: PSHost",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "setHostPersonalities",
+          "description": "Set the Host personality to the specified host",
+          "parameters": "personality: String, name: String, session: PSRestSession",
+          "returnType": "PSHost"
+        },
+        {
+          "name": "getPreferredArrayListForHost",
+          "description": "For getting the FlashArray connection for a given Host object",
+          "parameters": "host: PSHost",
+          "returnType": "String[]"
+        },
+        {
+          "name": "updateHostsPreferredArray",
+          "description": "Modifies the attributes for the specified Host using jsonBody string.",
+          "parameters": "host: PSHost, session: PSRestSession, arrays: Array",
+          "returnType": "PSHost"
+        }
+      ]
     },
     {
       "name": "PSHostRequest",
@@ -3590,6 +2487,31 @@
       ]
     },
     {
+      "name": "PSJWTManager",
+      "description": "Generates JWT token. Singleton: call its methods directly, for example PSJWTManager.generatePurityRest2ClientApiSubjToken().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "generatePurityRest2ClientApiSubjToken",
+          "description": "Generates JWT token for Purity REST 2.x Client API",
+          "parameters": "privateKeyFromUser: String, user: String, keyId: String, clientId: String, clientName: String",
+          "returnType": "String"
+        },
+        {
+          "name": "getOrgId",
+          "description": "This method will return Pure Org Id in JSON format for an access token",
+          "parameters": "accessToken: String",
+          "returnType": "String"
+        },
+        {
+          "name": "generateJWT",
+          "description": "Generates JWT token",
+          "parameters": "privateKeyFromUser: String, user: String",
+          "returnType": "String"
+        }
+      ]
+    },
+    {
       "name": "PSLimitedBy",
       "description": "Limited By",
       "attributes": [
@@ -3782,6 +2704,121 @@
           ],
           "returnType": "constructor",
           "example": "var myPSPodFlashArray = new PSPodFlashArray(name, status, array_id, mediator_status);"
+        }
+      ]
+    },
+    {
+      "name": "PSPodManager",
+      "description": "Provides CRUD operations for PodManager objects. Singleton: call its methods directly, for example PSPodManager.createPod().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createPod",
+          "description": "Creates a Pod object to the Pure Storage FlashArray.",
+          "parameters": "podName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "updatePod",
+          "description": "Modifies a Pod.",
+          "parameters": "podName: String, podRequest: PSPodRequest, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "deletePod",
+          "description": "Destroys the specified Pod.",
+          "parameters": "podName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "deletePods",
+          "description": "Destroys the specified Pod.",
+          "parameters": "pods: Array, session: PSRestSession, isEradicate: boolean",
+          "returnType": "String"
+        },
+        {
+          "name": "eradicatePod",
+          "description": "Eradicates the specified Pod or pod snapshot.",
+          "parameters": "podName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "eradicatePods",
+          "description": "Eradicates the Pods",
+          "parameters": "pods: Array, session: PSRestSession",
+          "returnType": "PSPod[]"
+        },
+        {
+          "name": "stretchPod",
+          "description": "Stretches a pod to a peer array.",
+          "parameters": "podName: String, arrayName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "unstretchPod",
+          "description": "Unstretches a pod to a peer array.",
+          "parameters": "podName: String, arrayName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "getConnectionByName",
+          "description": "Returns updated Pod object after renaming it.",
+          "parameters": "podId: String",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "renamePod",
+          "description": "Returns updated Pod object after renaming it.",
+          "parameters": "podName: String, newPodName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "getPodStatus",
+          "description": "Get Pod status.",
+          "parameters": "arrays: Array",
+          "returnType": "String[]"
+        },
+        {
+          "name": "getPods",
+          "description": "Lists all volumes",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSPod[]"
+        },
+        {
+          "name": "getVolumesOfPod",
+          "description": "Returns all Volumes for a given Pod.",
+          "parameters": "podName: String, session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "getProtectionGroupsOfPod",
+          "description": "Returns all ProtectionGroups for a given Pod.",
+          "parameters": "podName: String, session: PSRestSession",
+          "returnType": "PSPodProtectionGroup[]"
+        },
+        {
+          "name": "getDestroyedPods",
+          "description": "Returns list of all Destroyed Pod object from the FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDestroyedPod[]"
+        },
+        {
+          "name": "deleteMultiplePods",
+          "description": "Delete multiple Pods",
+          "parameters": "pods: Array, session: PSRestSession",
+          "returnType": "PSPod[]"
+        },
+        {
+          "name": "recoverPods",
+          "description": "For recovery/Undelete the destroyed pod.",
+          "parameters": "pods: Array, session: PSRestSession",
+          "returnType": "PSPod[]"
+        },
+        {
+          "name": "getPod",
+          "description": "Returns the Protection Group object from the FlashArray with the specified name.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSPod"
         }
       ]
     },
@@ -4068,6 +3105,259 @@
       ]
     },
     {
+      "name": "PSProtectionGroupManager",
+      "description": "Provides CRUD operations for ProtectionGroupManager objects. Singleton: call its methods directly, for example PSProtectionGroupManager.getAll().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getAll",
+          "description": "Returns list of each and every protection group present in different flasharray connections",
+          "parameters": "",
+          "returnType": "PSProtectionGroup[]"
+        },
+        {
+          "name": "getProtectionGroups",
+          "description": "Returns list of all the Protection Group object from the FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSProtectionGroup[]"
+        },
+        {
+          "name": "getDestroyedProtectionGroups",
+          "description": "Returns list of all Destroyed Protection Group object from the FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDestroyedProtectionGroup[]"
+        },
+        {
+          "name": "getProtectionGroup",
+          "description": "Returns the Protection Group object from the FlashArray with the specified name.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "createProtectionGroup",
+          "description": "Creates a ProtectionGroup object to the Pure Storage FlashArray.",
+          "parameters": "protectionGroupName: String, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "createProtectionGroupWithHost",
+          "description": "Creates a Protection Group with specified name and list of hosts to the Pure Storage FlashArray.",
+          "parameters": "protectionGroupName: String, session: PSRestSession, hosts: Array",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "updateProtectionGroup",
+          "description": "Modifies a Protection Group, its snapshot/replication schedule or its retention policy using ProtectionGroupRequest object. At least one parameter must be specified.",
+          "parameters": "protectionGroupName: String, protectionGroupRequest: PSProtectionGroupRequest, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "deleteProtectionGroup",
+          "description": "Destroys the specified Protection Group or protection group snapshot.",
+          "parameters": "protectionGroupName: String, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "eradicateProtectionGroup",
+          "description": "Eradicates the specified Protection Group or protection group snapshot.",
+          "parameters": "protectionGroupName: String, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "getProtectionGroupsWithParam",
+          "description": "Returns list of all the Protection Group object from the FlashArray based upon the input parameter.",
+          "parameters": "session: PSRestSession, filter: String",
+          "returnType": "PSProtectionGroup[]"
+        },
+        {
+          "name": "getVolumesOfProtectionGroup",
+          "description": "Returns all Volumes for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupVolume[]"
+        },
+        {
+          "name": "getPGSnapshotsOfProtectionGroup",
+          "description": "Returns all Snapshots for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot[]"
+        },
+        {
+          "name": "getRemoteProtectionGroups",
+          "description": "Returns list of all the Remote Protection Group object from the FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSRemoteProtectionGroup[]"
+        },
+        {
+          "name": "renameProtectionGroup",
+          "description": "Returns updated Protection Group object after renaming it.",
+          "parameters": "pGroup: PSProtectionGroup, newpgName: String, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "addVolumetoProtectionGroup",
+          "description": "Returns updated Protection Group object with new volumes from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, volumelist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "addHostGrouptoProtectionGroup",
+          "description": "Returns updated Protection Group object with new hostGroups from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, hgrouplist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "addHosttoProtectionGroup",
+          "description": "Returns updated Protection Group object with new hosts from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, hostlist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "addRemoteFAtoProtectionGroup",
+          "description": "Returns updated Protection Group object added with new remote FlashArrays.",
+          "parameters": "pGroup: PSProtectionGroup, remoteFAs: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "removeVolumefromProtectionGroup",
+          "description": "Returns updated Protection Group object after removing volume from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, volumelist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "removeHostGrouptoProtectionGroup",
+          "description": "Returns updated Protection Group object after removing hostGroup from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, hgrouplist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "removeHosttoProtectionGroup",
+          "description": "Returns updated Protection Group object after removing host from the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, hostlist: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "removeRemoteFAtoProtectionGroup",
+          "description": "Returns updated Protection Group object added after removing remote FlashArrays.",
+          "parameters": "pGroup: PSProtectionGroup, remoteFAs: Array, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "undeleteProtectionGroup",
+          "description": "Returns updated Protection Group object after undeleting it.",
+          "parameters": "pGroup: PSDestroyedProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "getHostsOfProtectionGroup",
+          "description": "Returns all Hosts for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "getHostGroupsOfProtectionGroup",
+          "description": "Returns all HostGroups for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "getConnectionByProtectionGroup",
+          "description": "Returns all FA Connection for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "enableLocalPolicy",
+          "description": "Returns updated Protection Group object after enabling local policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "disableLocalPolicy",
+          "description": "Returns updated Protection Group object after disabling local policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "enableRemotePolicy",
+          "description": "Returns updated Protection Group object after enabling remote policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "disableRemotePolicy",
+          "description": "Returns updated Protection Group object after disabling remote policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "changeLocalPolicy",
+          "description": "Returns updated Protection Group object after changing local policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, snapFrequency: Integer, snapAt: Integer, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "changeRemotePolicy",
+          "description": "Returns updated Protection Group object after changing remote policy in the FlashArray.",
+          "parameters": "pGroup: PSProtectionGroup, replicateFrequency: Integer, replicateAt: Integer, start: Long, end: Long, session: PSRestSession",
+          "returnType": "PSProtectionGroupRequest"
+        },
+        {
+          "name": "getlatestPGSnapshotOfProtectionGroup",
+          "description": "Returns latest Snapshot for a given Protection Group.",
+          "parameters": "pGroup: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "getSourceProtectionGroup",
+          "description": "Returns the list of Protection groups created on current flash array.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSProtectionGroup[]"
+        },
+        {
+          "name": "getRemoteProtectionGroupByName",
+          "description": "Returns the Remote protection group for given name.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSRemoteProtectionGroup"
+        },
+        {
+          "name": "getRemotePGSnapshot",
+          "description": "Returns the list of protection group snapshot for remote protection group .",
+          "parameters": "rPG: PSRemoteProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot[]"
+        },
+        {
+          "name": "getFAConnectionForRemotePG",
+          "description": "Returns the Flash array connection for a givne remote protection group.",
+          "parameters": "rPG: PSRemoteProtectionGroup",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "getRemoteFlashArraysOfProtectionGroup",
+          "description": "Returns the list of remote flash arrays for a given protection group.",
+          "parameters": "pg: PSProtectionGroup, session: PSRestSession",
+          "returnType": "PSRemoteFlashArray[]"
+        },
+        {
+          "name": "getRemoteFlashArrayOfRemotePG",
+          "description": "Returns Remote Flash Array names of given remote protection group.",
+          "parameters": "rPG: PSRemoteProtectionGroup, session: PSRestSession",
+          "returnType": "String[]"
+        },
+        {
+          "name": "getLatestPGSnapshotOfRemotePG",
+          "description": "Returns latest Snapshot for a given Remote Protection Group.",
+          "parameters": "pGroup: PSRemoteProtectionGroup, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "getAvailableElements",
+          "description": "Get the list of element obtained after removing list of elements from other list",
+          "parameters": "listOfElement: Array, elementsToRemove: Array",
+          "returnType": "String[]"
+        }
+      ]
+    },
+    {
       "name": "PSProtectionGroupRequest",
       "description": "Protection Group Request Object.",
       "attributes": [
@@ -4323,6 +3613,91 @@
       ]
     },
     {
+      "name": "PSProtectionGroupSnapshotManager",
+      "description": "Provides CRUD operations for ProtectionGroupSnapshotManager objects. Singleton: call its methods directly, for example PSProtectionGroupSnapshotManager.createProtectionGroupSnapshots().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "createProtectionGroupSnapshots",
+          "description": "Creates a ProtectionGroupSnapshot object to the Pure Storage FlashArray.",
+          "parameters": "source: Array, suffix: String, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot[]"
+        },
+        {
+          "name": "createProtectionGroupSnapshotsWithReplicateNow",
+          "description": "Creates a ProtectionGroupSnapshot with replicate_now option to the Pure Storage FlashArray.",
+          "parameters": "source: Array, suffix: String, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot[]"
+        },
+        {
+          "name": "getProtectionGroupSnapshotwithName",
+          "description": "Returns the Protection Group Snapshot object from the FlashArray with the specified name.",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "getVolumeSnaphotsOfProtectionGroupSnaphot",
+          "description": "Returns the Volume Snapshot objects for ProtectionGroup Snapshot",
+          "parameters": "pgroupSnapshotName: String, session: PSRestSession",
+          "returnType": "PSSnapshot[]"
+        },
+        {
+          "name": "deletePGroupSnapshotObject",
+          "description": "Destroys the specified Protection Group snapshot.",
+          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "getDestroyedProtectionGroupSnapshots",
+          "description": "List all the destroyed Protection Group Snapshots during session",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot[]"
+        },
+        {
+          "name": "eradicateProtectionGroupSnapshot",
+          "description": "Eradicates the specified Protection Group Snapshot.",
+          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "undeleteProtectionGroupSnapshot",
+          "description": "Returns updated Protection Group Snapshot object after undeleting it.",
+          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
+          "returnType": "PSProtectionGroupSnapshot"
+        },
+        {
+          "name": "getProtectionGroupfromSnapshot",
+          "description": "Returns the Protection Group object from the FlashArray with the specified name of ProtectionGroup Snapshot.",
+          "parameters": "pgSnapshotName: PSProtectionGroupSnapshot, session: PSRestSession",
+          "returnType": "PSProtectionGroup"
+        },
+        {
+          "name": "getConnectionByProtectionGroupSnapshot",
+          "description": "Returns all FA Connection for a given Protection Group Snapshot.",
+          "parameters": "pGroupSnap: PSProtectionGroupSnapshot",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "createVolumeByPGroupSnapshot",
+          "description": "Returns new Volume object from Protection Group Snapshot.",
+          "parameters": "pgSnap: PSProtectionGroupSnapshot, suffix: String, session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "getReplicationStatusOfPGSnap",
+          "description": "Returns the boolean value for status of replication of Protection Group Snapshot.",
+          "parameters": "pgSnap: PSProtectionGroupSnapshot, session: PSRestSession",
+          "returnType": "boolean"
+        },
+        {
+          "name": "getVolumeSnapshotsOfProtectionGroupSnapshots",
+          "description": "Lists the Volume Snapshots of ProtectionGroup Snapshots",
+          "parameters": "parentID: String",
+          "returnType": "PSSnapshot[]"
+        }
+      ]
+    },
+    {
       "name": "PSProtectionGroupVolume",
       "description": "Protection Group Volume objects.",
       "attributes": [
@@ -4503,6 +3878,115 @@
           "description": "Returns all HostGroups of ProtocolEndpoint",
           "parameters": "",
           "returnType": "PSHostGroup[]"
+        }
+      ]
+    },
+    {
+      "name": "PSProtocolEndpointManager",
+      "description": "Provides CRUD operations for ProtocolEndpoint objects. Singleton: call its methods directly, for example PSProtocolEndpointManager.findAll().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "findAll",
+          "description": "",
+          "parameters": "query: String",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getAvailableProtocolEndpointList",
+          "description": "List all the Protocol Endpoints of session",
+          "parameters": "connectedVolumes: Array, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getAvailableProtocolEndpointListForHost",
+          "description": "List all the Protocol Endpoints of session",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getAvailableProtocolEndpointListForHostGroup",
+          "description": "List all the Protocol Endpoints of session",
+          "parameters": "hostGroupName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "connectToHost",
+          "description": "Connects to Host",
+          "parameters": "protocolEndpoints: Array, hostName: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "disconnectFromHost",
+          "description": "Disconnects from Host",
+          "parameters": "protocolEndpoints: Array, hostName: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "getConnectedProtocolEndpointList",
+          "description": "List all the Protocol Endpoints of session",
+          "parameters": "connectedVolumes: Array, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getConnectedProtocolEndpointListForHost",
+          "description": "List all the Protocol Endpoints of session",
+          "parameters": "hostName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getConnectedProtocolEndpointListForHostGroup",
+          "description": "List all the Protocol Endpoints of HostGroup",
+          "parameters": "hostGroupName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getHosts",
+          "description": "Lists all hosts",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "connectToHostGroup",
+          "description": "Connects to Host Group",
+          "parameters": "protocolEndpoints: Array, hostGroupName: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "disconnectFromHostGroup",
+          "description": "Disconnects from Host Group",
+          "parameters": "protocolEndpoints: Array, hGroupName: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "getHostGroups",
+          "description": "Lists all host Groups",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "getProtocolEndpointsBySession",
+          "description": "List all the destroyed volume during session",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "createProtocolEndpoint",
+          "description": "Creates a Protocol Endpoint object to the Pure Storage FlashArray.",
+          "parameters": "protocolEndpointName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint"
+        },
+        {
+          "name": "getProtocolEndpoints",
+          "description": "List all the destroyed volume during session",
+          "parameters": "flashArrayConnection: PSFlashArrayConnection",
+          "returnType": "PSProtocolEndpoint[]"
+        },
+        {
+          "name": "getProtocolEndPoint",
+          "description": "Lists the attributes for the specified volume",
+          "parameters": "protocolEndpointName: String, session: PSRestSession",
+          "returnType": "PSProtocolEndpoint"
         }
       ]
     },
@@ -5040,6 +4524,73 @@
       ]
     },
     {
+      "name": "PSPure1ConnectionManager",
+      "description": "Provides CRUD operations for Pure1 Connection objects. Singleton: call its methods directly, for example PSPure1ConnectionManager.addPure1Connection().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "addPure1Connection",
+          "description": "Add Pure1 Connection details for given connection.",
+          "parameters": "connection: PSPure1Connection",
+          "returnType": "PSPure1Connection"
+        },
+        {
+          "name": "executePure1Apis",
+          "description": "Execute Pure1 APIs",
+          "parameters": "url: String, method: String, pure1Connection: PSPure1Connection, requestBody: String",
+          "returnType": "ResponseEntity"
+        },
+        {
+          "name": "createAccessToken",
+          "description": "Create AccessCode for Pure1",
+          "parameters": "url: String, newJwt: String",
+          "returnType": "String"
+        },
+        {
+          "name": "createAccessTokenViaProxy",
+          "description": "Create AccessCode for Pure1 via HTTP Proxy",
+          "parameters": "url: String, newJwt: String, httpProxyHost: String, httpProxyPort: String, httpProxyUsername: String, httpProxyPassword: String, httpProxyScheme: String",
+          "returnType": "String"
+        },
+        {
+          "name": "getPure1Connections",
+          "description": "",
+          "parameters": "",
+          "returnType": "PSPure1Connection[]"
+        },
+        {
+          "name": "getPure1Connection",
+          "description": "",
+          "parameters": "name: String",
+          "returnType": "PSPure1Connection"
+        },
+        {
+          "name": "invalidatePure1Connection",
+          "description": "",
+          "parameters": "connectionName: String",
+          "returnType": "void"
+        },
+        {
+          "name": "removePure1Connection",
+          "description": "Remove Pure1Connection details for given connection name.",
+          "parameters": "connectionName: String, deleteFlashArrayAndFlashBladeConnection: boolean",
+          "returnType": "PSPure1Connection"
+        },
+        {
+          "name": "updatePure1Connection",
+          "description": "Update Pure1Connection details for given connection name.",
+          "parameters": "oldConnectionName: String, pure1Connection: PSPure1Connection",
+          "returnType": "PSPure1Connection"
+        },
+        {
+          "name": "isPure1ConnectionExistsByOrgId",
+          "description": "This method will check whether a Pure1 Organization is registered or not",
+          "parameters": "orgId: String",
+          "returnType": "boolean"
+        }
+      ]
+    },
+    {
       "name": "PSPureStorageException",
       "description": "PureStorage Exception.",
       "attributes": [
@@ -5323,6 +4874,44 @@
       "methods": []
     },
     {
+      "name": "PSRSAKeyGenManager",
+      "description": "Generates RSA key-pair. Singleton: call its methods directly, for example PSRSAKeyGenManager.generatePublicPrivateKey().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "generatePublicPrivateKey",
+          "description": "Generates RSA Key",
+          "parameters": "",
+          "returnType": "Properties"
+        }
+      ]
+    },
+    {
+      "name": "PSSessionManager",
+      "description": "Provides operations for SessionManager objects. Singleton: call its methods directly, for example PSSessionManager.getSession().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getSession",
+          "description": "Return the session for given FlashArray Connection.",
+          "parameters": "connection: PSFlashArrayConnection",
+          "returnType": "PSRestSession"
+        },
+        {
+          "name": "getSessionByName",
+          "description": "Return the session for given connection name.",
+          "parameters": "connectionName: String",
+          "returnType": "PSRestSession"
+        },
+        {
+          "name": "deleteSession",
+          "description": "Invalidate the given session.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSRestSession"
+        }
+      ]
+    },
+    {
       "name": "PSSnapshot",
       "description": "Snapshot objects.",
       "attributes": [
@@ -5399,6 +4988,91 @@
           "description": "Destroys the snapshot. Note - Cannot destroy snapshot if it belongs to a protection group snapshot.",
           "parameters": "",
           "returnType": "PSSnapshot"
+        }
+      ]
+    },
+    {
+      "name": "PSSnapshotManager",
+      "description": "Provides CRUD operations for Snapshot objects. Singleton: call its methods directly, for example PSSnapshotManager.getSnapshots().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getSnapshots",
+          "description": "Lists all snapshots",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSSnapshot[]"
+        },
+        {
+          "name": "getSnapshot",
+          "description": "Lists the attributes for the specified snapshot",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "createSnapshot",
+          "description": "Creates snapshots of selected volumes",
+          "parameters": "source: Array, suffix: String, session: PSRestSession",
+          "returnType": "PSSnapshot[]"
+        },
+        {
+          "name": "renameSnapshot",
+          "description": "Renames snapshot. Refer API document for validations",
+          "parameters": "name: String, newSnapshotName: String, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "removeSnapshotByName",
+          "description": "Destroys the snapshot",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "eradicateSnapshot",
+          "description": "Eradicates the Snapshot",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "removeSnapshot",
+          "description": "Destroys the snapshot. Note - Cannot destroy snapshot if it belongs to a protection group snapshot.",
+          "parameters": "snapshotObj: PSSnapshot, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "getAllSnapshots",
+          "description": "Lists all snapshots of all the connections",
+          "parameters": "",
+          "returnType": "PSSnapshot[]"
+        },
+        {
+          "name": "getDestroyedSnapshots",
+          "description": "Returns the destroyed snapshot list object.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDestroyedSnapshot[]"
+        },
+        {
+          "name": "undeleteSnapshot",
+          "description": "Returns the recovered snapshot",
+          "parameters": "dSnap: PSDestroyedSnapshot, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "createVolumeFromSnapshot",
+          "description": "Create volume from Snapshot given",
+          "parameters": "name: String, snap: PSSnapshot, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getFAConnectionForSnapshot",
+          "description": "For getting the FlashArray connection for a given Snapshot object",
+          "parameters": "snapshot: PSSnapshot",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "getVolumeFromSnapshot",
+          "description": "Returns the volume for a given snapshot.",
+          "parameters": "snapshot: PSSnapshot, session: PSRestSession",
+          "returnType": "PSVolume"
         }
       ]
     },
@@ -6097,6 +5771,109 @@
       ]
     },
     {
+      "name": "PSVolumeGroupManager",
+      "description": "Provides CRUD operations for Volume objects. Singleton: call its methods directly, for example PSVolumeGroupManager.getVolumeGroup().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getVolumeGroup",
+          "description": "Lists the attributes for the specified volumeGroup",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "getVolumesOfVolumeGroup",
+          "description": "Returns all Volumes for a given Volume Group.",
+          "parameters": "vGroup: PSVolumeGroup, session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "getDestroyedVolumeGroups",
+          "description": "Returns list of all Destroyed Volume Group object from the FlashArray.",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDestroyedVolumeGroup[]"
+        },
+        {
+          "name": "removeVolumeGroup",
+          "description": "Destroys the volumeGroup",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "deleteVolumeGroups",
+          "description": "Destroys the specified Pod.",
+          "parameters": "volGroups: Array, session: PSRestSession, isEradicate: boolean",
+          "returnType": "String"
+        },
+        {
+          "name": "eradicateVolumeGroup",
+          "description": "Eradicates the volumeGroup",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "eradicateVolumeGroups",
+          "description": "Eradicates the volumeGroup",
+          "parameters": "volumeGroups: Array, session: PSRestSession",
+          "returnType": "PSVolumeGroup[]"
+        },
+        {
+          "name": "renameVolumeGroup",
+          "description": "Renames the volumeGroup",
+          "parameters": "name: String, newVolumeGroupName: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "updateVolumeGroup",
+          "description": "Updates the volumeGroup",
+          "parameters": "volumeGroupName: String, volumeGroup: PSVolumeGroup, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "createVolumeGroup",
+          "description": "Create the volumeGroup",
+          "parameters": "name: String, qosSupport: boolean, iopsLimit: String, bandwidthLimit: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "deleteMultipleVolumeGroups",
+          "description": "Delete multiple volumeGroup",
+          "parameters": "volGroups: Array, session: PSRestSession",
+          "returnType": "PSVolumeGroup[]"
+        },
+        {
+          "name": "recoverVolumeGroups",
+          "description": "For recovery/Undelete the destroyed volumeGroup.",
+          "parameters": "volumeGroups: Array, session: PSRestSession",
+          "returnType": "PSVolumeGroup[]"
+        },
+        {
+          "name": "setIOPSLimitForVolumeGroup",
+          "description": "Set the IOPS Limit on volumeGroup",
+          "parameters": "iopsLimit: String, volumeGroupObject: PSVolumeGroup",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "setBandwidthLimitForVolumeGroup",
+          "description": "Set the Bandwidth Limit on volumeGroup",
+          "parameters": "bandwidthLimit: String, volumeGroupObject: PSVolumeGroup",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "getQoSInfoForVolumeGroup",
+          "description": "Get QoS info of the volume group",
+          "parameters": "volumeGroupObject: PSVolumeGroup",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "getVolumeGroups",
+          "description": "Lists all volumes",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSVolumeGroup[]"
+        }
+      ]
+    },
+    {
       "name": "PSVolumeHgroup",
       "description": "VolumeHgroup object.",
       "attributes": [
@@ -6175,6 +5952,229 @@
         }
       ],
       "methods": []
+    },
+    {
+      "name": "PSVolumeManager",
+      "description": "Provides CRUD operations for Volume objects. Singleton: call its methods directly, for example PSVolumeManager.getVolume().",
+      "attributes": [],
+      "methods": [
+        {
+          "name": "getVolume",
+          "description": "Lists the attributes for the specified volume",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "createVolumeByCopySource",
+          "description": "Creates new volume by copying existing volume.",
+          "parameters": "name: String, source: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "createNewVolume",
+          "description": "Creates a new volume",
+          "parameters": "name: String, size: String, qosSupport: boolean, bandwidthLimit: String, iopsLimit: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "createVolume",
+          "description": "Creates a new volume. The following arguments are mutually exclusive [['size'], ['source']]",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "isVolumeExists",
+          "description": "Check if volume exists.",
+          "parameters": "name: String, source: String, session: PSRestSession",
+          "returnType": "boolean"
+        },
+        {
+          "name": "overwriteVolumeByCopySource",
+          "description": "Overwrites volume by copying existing volume.",
+          "parameters": "name: String, source: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "increaseVolumeSize",
+          "description": "Increases size of the volume",
+          "parameters": "name: String, size: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "updateVolumeName",
+          "description": "Renames the volume",
+          "parameters": "name: String, newVolumeName: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "updateVolume",
+          "description": "Updates the volume",
+          "parameters": "volumeName: String, volume: PSVolume, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "truncateVolumeSize",
+          "description": "Truncates the volume",
+          "parameters": "name: String, size: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "removeVolumeByName",
+          "description": "Destroys the volume",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "eradicateVolume",
+          "description": "Eradicates the volume",
+          "parameters": "name: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "removeVolume",
+          "description": "Destroys the volume",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getVolumes",
+          "description": "Lists all volumes",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "getAllVolumes",
+          "description": "Lists all volumes of all the connections",
+          "parameters": "",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "formatSize",
+          "description": "Returns the size in proper format (e.g in KB,MB,GB or TB)",
+          "parameters": "size: String",
+          "returnType": "String"
+        },
+        {
+          "name": "getDestroyedVolume",
+          "description": "List all the destroyed volume during session",
+          "parameters": "session: PSRestSession",
+          "returnType": "PSDestroyedVolume[]"
+        },
+        {
+          "name": "getSnapshotsForGivenVolume",
+          "description": "List all the snapshots of a particular volume.",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSSnapshot[]"
+        },
+        {
+          "name": "getlatestVolumeSnapshot",
+          "description": "Returns latest Snapshot for a given Protection Group.",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSSnapshot"
+        },
+        {
+          "name": "getProtectionGroupForVolume",
+          "description": "List all the Protection group for a given volume.",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSProtectionGroup[]"
+        },
+        {
+          "name": "getHostsForVolume",
+          "description": "List all the Hosts for a particular Volume.",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSHost[]"
+        },
+        {
+          "name": "getHostGroupsForVolume",
+          "description": "List all the HostGroups for a given voume.",
+          "parameters": "volume: PSVolume, session: PSRestSession",
+          "returnType": "PSHostGroup[]"
+        },
+        {
+          "name": "recoverVolume",
+          "description": "For recovery/Undelete the destroyed volume.",
+          "parameters": "dVol: PSDestroyedVolume, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getFAConnectionForVolume",
+          "description": "For getting the FlashArray connection",
+          "parameters": "volume: PSVolume",
+          "returnType": "PSFlashArrayConnection"
+        },
+        {
+          "name": "getVolumesOfVgOrPod",
+          "description": "For getting volumes related to VolGroup OR Pod or FlashArray",
+          "parameters": "moveInOrOut: String, vGorPod: String, session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "getVolumesForVgOrPod",
+          "description": "For getting volumes related to VolGroup OR Pod or FlashArray",
+          "parameters": "charToMatch: String, session: PSRestSession",
+          "returnType": "PSVolume[]"
+        },
+        {
+          "name": "moveInOrMoveOutVolume",
+          "description": "Updates the volume",
+          "parameters": "volumeName: String, container: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "moveInOrMoveOutVolumes",
+          "description": "Move In/Out volumes from VolumeGroup/Pod.",
+          "parameters": "volumes: Array, container: String, session: PSRestSession",
+          "returnType": "String"
+        },
+        {
+          "name": "returnVolumeGroupForVolume",
+          "description": "Get VolumeGroup for Volume",
+          "parameters": "volumeName: String, session: PSRestSession",
+          "returnType": "PSVolumeGroup"
+        },
+        {
+          "name": "returnPodForVolume",
+          "description": "Get Pod for volume",
+          "parameters": "volumeName: String, session: PSRestSession",
+          "returnType": "PSPod"
+        },
+        {
+          "name": "assignBandwidth",
+          "description": "Assign bandWidth limit to the volume",
+          "parameters": "volumeName: String, bandwidthLimit: String, iopsLimit: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getBandwidthOfVolume",
+          "description": "Retrieve bandwidth limit of the volume",
+          "parameters": "volumeName: String, session: PSRestSession",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "setIOPSLimitForVolume",
+          "description": "Set the IOPS Limit on volume",
+          "parameters": "iopsLimit: String, volumeObject: PSVolume",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "setBandwidthLimitForVolume",
+          "description": "Set the Bandwidth Limit on volume",
+          "parameters": "bandwidthLimit: String, volumeObject: PSVolume",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getQoSInfoForVolume",
+          "description": "Get QoS info of the volume",
+          "parameters": "volumeObject: PSVolume",
+          "returnType": "PSVolume"
+        },
+        {
+          "name": "getVolumeGroupByVolume",
+          "description": "Get VolumeGroup for Volume",
+          "parameters": "volumeObject: PSVolume",
+          "returnType": "PSVolumeGroup"
+        }
+      ]
     },
     {
       "name": "PSVolumeProtectionGroup",

@@ -1,5 +1,10 @@
 # modernvroapi.in - Release Notes
 
+## [v1.6.1] - 2026-12-12 - Pure Storage manager classes under their real names
+
+### 🐛 Bug Fixes
+- **Pure Storage manager classes**: the 21 manager classes were listed under their internal names (`_PSVolumeManager` and so on). They now use the names you call in scripts and see in API Explorer (`PSVolumeManager`, `PSSessionManager`, ...), and are marked as singletons.
+
 ## [v1.6.0] - 2026-12-12 - Pure Storage and Enumeration plugins
 
 ### ✨ New Features
